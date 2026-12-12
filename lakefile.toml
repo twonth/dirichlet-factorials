@@ -1,0 +1,21 @@
+name = "progressionFactorials"
+version = "0.1.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "3f6737de4761ec7bf368491fe9faccc991ebd6ca"
+
+[[lean_lib]]
+name = "Pollack"
+globs = ["Pollack.+"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "AuxiliarySolution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge", "AuxiliaryChallenge"]
+

@@ -1,0 +1,24 @@
+name: Verify the formalization
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  comparator:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch compiled mathlib dependencies
+        run: |
+          mapfile -t modules < <(sed -nE 's/^(public )?import (Mathlib(\.[A-Za-z0-9_]+)*)$/\2/p' Pollack/*.lean *.lean | sort -u)
+          lake exe cache get "${modules[@]}"
+      - name: Install the Linux sandbox
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - name: Compare all challenge declarations
+        run: lake comparator --config comparator.json

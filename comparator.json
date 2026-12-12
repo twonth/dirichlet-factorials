@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Pollack.dirichlet",
+    "Pollack.infinitely_many_primes",
+    "Pollack.reciprocal_primes_one",
+    "Pollack.polynomial_root_primes",
+    "Pollack.reciprocal_primes",
+    "Pollack.chebyshev_bounds",
+    "Pollack.ordinary_prime_count",
+    "Pollack.factorial_identity",
+    "Pollack.progression_comparison",
+    "Pollack.order_of_cyclotomic_root",
+    "Pollack.integral_bezout_identity",
+    "Pollack.order_in_rational_quotient",
+    "Pollack.meeting_norm_criterion"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
