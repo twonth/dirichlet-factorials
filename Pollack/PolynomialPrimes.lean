@@ -52,51 +52,60 @@ private theorem boxPolynomial_map_of_dvd {f : ℤ[X]} (hf : f.Monic) {p H : ℕ}
   intro i _
   rw [C_mul_X_pow_eq_monomial, Polynomial.map_monomial, map_natCast]
 
+
+/-- With H equal to the product of the primes through z, the proportion left
+after sieving the box is bounded by a fixed multiple of the full prime tail. -/
+theorem surviving_density_le_primeTail {f : ℤ[X]} (hf : f.Monic)
+    (hdeg : 0 < f.natDegree) (hs : Summable (factorWeight f)) {z : ℕ} (hz : 2 ≤ z) :
+    (∏ p ∈ z.primesLE, localDensity f p) ≤
+      (((8 * mulConstant (AdjoinRoot.powerBasisAux' hf) : ℕ) : ℝ)^f.natDegree) *
+        primeTail (factorWeight f) z := by
+  classical
+  let P := z.primesLE
+  have hP (p) (hp : p ∈ P) : p.Prime := Nat.prime_of_mem_primesLE hp
+  have hp2 : 2 ∈ P := Nat.mem_primesLE.mpr ⟨hz, Nat.prime_two⟩
+  have hH := boxSide_pos hP
+  have hH2 : 2 ≤ boxSide P := Nat.le_of_dvd hH (dvd_boxSide hp2)
+  let G := survivingBox f P hP
+  have hbound := box_prime_tail_bound hf hdeg hH z G hs (by
+    intro c hc
+    obtain ⟨p, hp, g, hg, hd⟩ := box_meets_factor hf hdeg hH2 c
+    let _ := hp
+    refine ⟨p, lt_of_not_ge ?_, hp, g, hg, hd⟩
+    intro hsmall
+    have hpP : p ∈ P := Nat.mem_primesLE.mpr ⟨hsmall, hp.out⟩
+    have hv := (mem_filter.mp hc).2 (⟨p, hpP⟩ : P)
+    have hn := (mem_filter.mp hv).2 g hg
+    exact hn ((boxPolynomial_map_of_dvd hf (dvd_boxSide hpP) c) ▸ hd))
+  change ((survivingBox f P hP).card : ℝ) ≤ _ at hbound
+  rw [survivingBox_card] at hbound
+  have heq : 4 * (2 * mulConstant (AdjoinRoot.powerBasisAux' hf) * boxSide P) =
+      boxSide P * (8 * mulConstant (AdjoinRoot.powerBasisAux' hf)) := by ring
+  rw [heq, mul_pow, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, mul_assoc] at hbound
+  exact le_of_mul_le_mul_left hbound (pow_pos (by exact_mod_cast hH) _)
+
 /-- Proposition 7. The primes at which any nonconstant monic integral
 polynomial has a root have unbounded finite sums of reciprocals. -/
 theorem polynomial_root_divergence (f : ℤ[X]) (hf : f.Monic) (hdeg : 0 < f.natDegree) :
     LargeReciprocalSums (RootPrime f) := by
   classical
   by_contra h
-  apply (sieve_weights_diverge (localDensity f) (factorWeight f)
-    (fun n => ⟨(localDensity_bounds hf hdeg n).1, (localDensity_bounds hf hdeg n).2.1⟩)
-    (fun n => (localDensity_bounds hf hdeg n).2.2)
-    (((8 * mulConstant (AdjoinRoot.powerBasisAux' hf) : ℕ) : ℝ)^f.natDegree) ?_ ?_)
-    (summable_factorWeight hf h)
-  · let : Nonempty (Fin f.natDegree) := ⟨⟨0, hdeg⟩⟩
-    have hc := mulConstant_pos (AdjoinRoot.powerBasisAux' hf)
-    positivity
-  · intro S htwo
-    let P := S.filter Nat.Prime
-    have hP (p) (hp : p ∈ P) : p.Prime := (mem_filter.mp hp).2
-    have hp2 : 2 ∈ P := mem_filter.mpr ⟨htwo, Nat.prime_two⟩
-    have hH := boxSide_pos hP
-    have hH2 : 2 ≤ boxSide P := Nat.le_of_dvd hH (dvd_boxSide hp2)
-    let G := survivingBox f P hP
-    obtain ⟨T, hT, hbound⟩ := box_tail_bound hf hdeg hH S G (by
-      intro c hc
-      obtain ⟨p, hp, g, hg, hd⟩ := box_meets_factor hf hdeg hH2 c
-      let _ := hp
-      refine ⟨p, ?_, hp, g, hg, hd⟩
-      intro hs
-      have hpP : p ∈ P := mem_filter.mpr ⟨hs, hp.out⟩
-      have hv := (mem_filter.mp hc).2 (⟨p, hpP⟩ : P)
-      have hn := (mem_filter.mp hv).2 g hg
-      exact hn ((boxPolynomial_map_of_dvd hf (dvd_boxSide hpP) c) ▸ hd))
-    refine ⟨T, hT, ?_⟩
-    have hprod : ∏ p ∈ P, localDensity f p = ∏ p ∈ S, localDensity f p := by
-      apply prod_subset (filter_subset _ _)
-      intro p hp hn
-      have hnp : ¬ p.Prime := fun hh => hn (mem_filter.mpr ⟨hp, hh⟩)
-      simp [localDensity, hnp]
-    change ((survivingBox f P hP).card : ℝ) ≤ _ at hbound
-    rw [survivingBox_card, hprod] at hbound
-    have heq : 4 * (2 * mulConstant (AdjoinRoot.powerBasisAux' hf) * boxSide P) =
-        boxSide P * (8 * mulConstant (AdjoinRoot.powerBasisAux' hf)) := by ring
-    rw [heq, mul_pow, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, mul_assoc] at hbound
-    exact (le_of_mul_le_mul_left hbound (pow_pos (by exact_mod_cast hH) _))
+  have hs := summable_factorWeight hf h
+  have ht := primeTail_tendsto (factorWeight_nonneg f) hs
+  obtain ⟨y, hy⟩ := (ht.eventually_lt_const (by norm_num : (0 : ℝ) < 1/2)).exists
+  let c := (∏ p ∈ y.primesLE, localDensity f p) / 2
+  have hc : 0 < c := div_pos (prod_pos (fun p _ => (localDensity_bounds hf hdeg p).1)) (by norm_num)
+  let K := (((8 * mulConstant (AdjoinRoot.powerBasisAux' hf) : ℕ) : ℝ)^f.natDegree)
+  have hsmall : ∀ᶠ z : ℕ in Filter.atTop, K * primeTail (factorWeight f) z < c := by
+    have hzero := ht.const_mul K
+    rw [mul_zero] at hzero
+    exact hzero.eventually_lt_const hc
+  obtain ⟨z, hzy, hz2, hzc⟩ := ((Filter.eventually_ge_atTop y).and
+    ((Filter.eventually_ge_atTop 2).and hsmall)).exists
+  have hlow := prime_product_lower
+    (fun p => ⟨(localDensity_bounds hf hdeg p).1, (localDensity_bounds hf hdeg p).2.1⟩)
+    (factorWeight_nonneg f) (fun p => (localDensity_bounds hf hdeg p).2.2) hs hy hzy
+  exact (not_lt_of_ge (hlow.trans (surviving_density_le_primeTail hf hdeg hs hz2))) hzc
 
 end Pollack
-
-
 

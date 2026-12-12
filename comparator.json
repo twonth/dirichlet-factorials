@@ -14,7 +14,11 @@
     "Pollack.order_of_cyclotomic_root",
     "Pollack.integral_bezout_identity",
     "Pollack.order_in_rational_quotient",
-    "Pollack.meeting_norm_criterion"
+    "Pollack.meeting_norm_criterion",
+    "Pollack.alternating_factorial_identity",
+    "Pollack.prime_count_split_at_sqrt",
+    "Pollack.monic_reduction",
+    "Pollack.root_primes_of_nonconstant"
   ],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

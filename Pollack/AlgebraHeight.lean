@@ -171,26 +171,35 @@ theorem height_multiple {H : ℕ} {u : R} (hu : height b u < H) (w : R) :
   rw [show K * height b w = 2 * (mulConstant b * H * height b w) by dsimp [K]; ring] at hh
   omega
 
-/-- In particular, a box element with side at least two cannot be a unit. -/
-theorem box_not_unit [Nontrivial R] {H : ℕ} (hH : 2 ≤ H) {u : R} (hu : height b u < H) :
-    ¬ IsUnit ((↑(2 * mulConstant b * H) : R) + u) := by
+omit [Nonempty ι] in
+/-- A basis vector has a single nonzero coordinate, equal to one. -/
+theorem height_basis (i : ι) : height b (b i) = 1 := by
+  classical
+  apply le_antisymm
+  · exact Finset.sup_le fun j _ => by rw [b.equivFun_self]; split <;> decide
+  · simpa [b.equivFun_self] using coord_le b (b i) i
+
+/-- Every nonzero multiple of a box element has height at least H. -/
+theorem box_not_dvd_of_small_height {H : ℕ} {u x : R} (hu : height b u < H)
+    (hx : x ≠ 0) (hsmall : height b x < H) :
+    ¬ ((↑(2 * mulConstant b * H) : R) + u) ∣ x := by
   let A : R := ↑(2 * mulConstant b * H) + u
-  intro hun
-  let F := {w : R // w ≠ 0}
-  let : Nonempty F := ⟨⟨1, one_ne_zero⟩⟩
-  let z := Function.argmin fun y : F ↦ height b y.val
-  obtain ⟨w, hw⟩ : A ∣ z.val := hun.dvd
-  have hw0 : w ≠ 0 := fun h ↦ z.property (by simpa [h] using hw)
-  have hmin : height b z.val ≤ height b w :=
-    le_of_not_gt (Function.not_lt_argmin (fun y : F ↦ height b y.val) ⟨_, hw0⟩)
+  rintro ⟨w, hw⟩
+  have hw0 : w ≠ 0 := fun h ↦ hx (by simpa [h] using hw)
   have h := height_multiple b hu w
   change mulConstant b * H * height b w ≤ height b (A * w) at h
   rw [← hw] at h
-  have hp := height_pos b hw0
-  have hC : 1 ≤ mulConstant b := mulConstant_pos b
-  have h2 : 2 ≤ mulConstant b * H := (show 1*2 ≤ mulConstant b * H from Nat.mul_le_mul hC hH)
-  have := Nat.mul_le_mul_right (height b w) h2
-  omega
+  have hH : H ≤ mulConstant b * H * height b w := by
+    simpa only [one_mul, mul_one] using
+      Nat.mul_le_mul (Nat.mul_le_mul_right H (show 1 ≤ mulConstant b from mulConstant_pos b))
+        (show 1 ≤ height b w from height_pos b hw0)
+  exact (hH.trans h).not_gt hsmall
+
+/-- In any integral basis, a box element cannot divide a basis vector of height one. -/
+theorem box_not_unit [Nontrivial R] {H : ℕ} (hH : 2 ≤ H) {u : R} (hu : height b u < H) :
+    ¬ IsUnit ((↑(2 * mulConstant b * H) : R) + u) := by
+  obtain ⟨i⟩ := ‹Nonempty ι›
+  exact fun h => box_not_dvd_of_small_height b hu (b.ne_zero i) (by rwa [height_basis]) h.dvd
 
 /-- The cardinality estimate behind the box sieve. Short representatives yield
 a surjection from (4K) choices in each coordinate. -/

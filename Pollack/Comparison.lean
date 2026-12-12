@@ -81,43 +81,53 @@ theorem logFactorialAP_sub_le {q : ℕ} [NeZero q] (a b : ZMod q) (N : ℕ) :
   · have hD := interlacing h N
     split_ifs at hD <;> rw [abs_le] <;> constructor <;> linarith [hD.1, hD.2]
 
-/-- The factorial estimate which absorbs the sum of the individual errors. -/
+/-- The sum of logarithms in Lemma 3 is the logarithm of a single term of
+the exponential series, with the real cutoff x in its numerator. -/
+theorem sum_log_real_quotient {x : ℝ} (hx : 0 ≤ x) :
+    (∑ d ∈ Icc 1 ⌊x⌋₊, Real.log (x / d)) =
+        Real.log (x ^ ⌊x⌋₊ / (⌊x⌋₊.factorial : ℝ)) ∧
+      Real.log (x ^ ⌊x⌋₊ / (⌊x⌋₊.factorial : ℝ)) ≤ x := by
+  rcases eq_or_lt_of_le hx with rfl | hx
+  · simp
+  let N := ⌊x⌋₊
+  have hf : (0 : ℝ) < N.factorial := by exact_mod_cast N.factorial_pos
+  change (∑ d ∈ Icc 1 N, Real.log (x / d)) = Real.log (x ^ N / (N.factorial : ℝ)) ∧ _
+  constructor
+  · rw [Real.log_div (pow_pos hx N).ne' hf.ne', Real.log_pow]
+    calc
+      _ = ∑ d ∈ Icc 1 N, (Real.log x - Real.log d) := by
+        apply sum_congr rfl
+        intro d hd
+        have hdpos : (0 : ℝ) < d := by exact_mod_cast (mem_Icc.mp hd).1
+        exact Real.log_div hx.ne' hdpos.ne'
+      _ = _ := by
+        change (∑ d ∈ Ioc 0 N, (Real.log x - Real.log d)) = _
+        rw [sum_sub_distrib, sum_const]
+        congr 1
+        · simp
+        · rw [← Finset.prod_Ico_id_eq_factorial, Nat.cast_prod, Real.log_prod]
+          · rfl
+          · intro d hd
+            have h₁ := (mem_Ico.mp hd).1
+            exact_mod_cast (show d ≠ 0 by omega)
+  · exact (Real.log_le_log (div_pos (pow_pos hx N) hf)
+      (Real.pow_div_factorial_le_exp x hx.le N)).trans_eq (Real.log_exp x)
+
+/-- An integer cutoff in a progression factorial gives the bound log(x/d). -/
+theorem log_nat_quotient_le {N d : ℕ} {x : ℝ} (hNx : (N : ℝ) ≤ x) (hd : d ∈ Icc 1 N) :
+    Real.log (N / d : ℕ) ≤ Real.log (x / d) := by
+  obtain ⟨hd₁,hd₂⟩ := mem_Icc.mp hd
+  have hdpos : (0 : ℝ) < d := by exact_mod_cast hd₁
+  apply Real.log_le_log
+  · exact_mod_cast Nat.div_pos hd₂ hd₁
+  · apply (le_div_iff₀ hdpos).mpr
+    exact (show ((N / d : ℕ) : ℝ) * d ≤ N by exact_mod_cast Nat.div_mul_le_self N d).trans hNx
+
+/-- The integer-cutoff specialization of the factorial estimate. -/
 theorem sum_log_quotient_le (N : ℕ) :
     ∑ d ∈ Icc 1 N, Real.log (N / d : ℕ) ≤ N := by
-  rcases N.eq_zero_or_pos with rfl | hN
-  · simp
-  have hf : (0 : ℝ) < N.factorial := by exact_mod_cast N.factorial_pos
-  have hn : (0 : ℝ) < N := by exact_mod_cast hN
-  have hfac := Real.pow_div_factorial_le_exp (N : ℝ) hn.le N
-  have hlog := Real.log_le_log (div_pos (pow_pos hn N) hf) hfac
-  rw [Real.log_div (pow_pos hn N).ne' hf.ne', Real.log_pow, Real.log_exp] at hlog
-  calc
-    _ ≤ ∑ d ∈ Icc 1 N, (Real.log (N : ℝ) - Real.log d) := by
-      gcongr with d hd
-      obtain ⟨h₁,h₂⟩ := mem_Icc.mp hd
-      have hdpos : (0 : ℝ) < d := by exact_mod_cast h₁
-      rw [← Real.log_div hn.ne' hdpos.ne']
-      apply Real.log_le_log
-      · exact_mod_cast Nat.div_pos h₂ h₁
-      · apply (le_div_iff₀ hdpos).mpr
-        exact_mod_cast Nat.div_mul_le_self N d
-    _ = N * Real.log (N : ℝ) - Real.log N.factorial := by
-      change (∑ d ∈ Ioc 0 N, (Real.log (N : ℝ) - Real.log d)) = _
-      rw [sum_sub_distrib, sum_const]
-      congr 1
-      · simp
-      · rw [← Finset.prod_Ico_id_eq_factorial, Nat.cast_prod, Real.log_prod]
-        · rfl
-        · intro d hd; have h₁ := (Finset.mem_Ico.mp hd).1; exact_mod_cast (show d ≠ 0 by omega)
-    _ ≤ _ := hlog
+  have h := sum_log_real_quotient (x := (N : ℝ)) (by positivity)
+  rw [Nat.floor_natCast] at h
+  exact (((sum_le_sum fun d hd => log_nat_quotient_le (le_refl (N : ℝ)) hd).trans_eq h.1).trans h.2)
 
 end Pollack
-
-
-
-
-
-
-
-
-

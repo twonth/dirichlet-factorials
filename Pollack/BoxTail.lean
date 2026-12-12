@@ -2,6 +2,7 @@ module
 
 public import Pollack.AlgebraBox
 public import Pollack.LocalFactors
+public import Pollack.AlgebraSieve
 
 public section
 
@@ -41,6 +42,7 @@ private theorem badAt_card_le {f : ℤ[X]} (hf : f.Monic) (hd : 0 < f.natDegree)
       exact_mod_cast h
     _ = _ := by simp only [factorWeight, dite_eq_left hp, mul_sum, V]
 
+
 /-- Select one prime witness per surviving vector. There are only finitely many
 selected primes, so the union bound involves an ordinary finite sum. -/
 theorem box_tail_bound {f : ℤ[X]} (hf : f.Monic) (hd : 0 < f.natDegree)
@@ -72,5 +74,55 @@ theorem box_tail_bound {f : ℤ[X]} (hf : f.Monic) (hd : 0 < f.natDegree)
         refine sum_le_sum fun p hp => badAt_card_le hf hd hH p ?_
         obtain ⟨v, _, rfl⟩ := mem_image.mp hp
         exact (hr v).1
+
+/-- Double-count the pairs consisting of a surviving vector and a prime p > z
+at which it meets f. Each vector contributes at least once. -/
+theorem box_prime_tail_bound {f : ℤ[X]} (hf : f.Monic) (hd : 0 < f.natDegree)
+    {H : ℕ} (hH : 0 < H) (z : ℕ) (G : Finset (Fin f.natDegree → Fin H))
+    (hs : Summable (factorWeight f))
+    (hcover : ∀ v ∈ G, ∃ p > z, ∃ hp : Fact p.Prime, ∃ g ∈ @localFactors f p hp,
+      g ∣ (boxPolynomial hf v).map (Int.castRingHom (ZMod p))) :
+    (G.card : ℝ) ≤
+      ((4 * (2 * mulConstant (AdjoinRoot.powerBasisAux' hf) * H)) ^ f.natDegree : ℕ) *
+        primeTail (factorWeight f) z := by
+  classical
+  let V : ℝ := ((4 * (2 * mulConstant (AdjoinRoot.powerBasisAux' hf) * H)) ^ f.natDegree : ℕ)
+  let w (p : ℕ) := if z < p ∧ p.Prime then factorWeight f p else 0
+  let B (p : ℕ) := if z < p ∧ p.Prime then badAt hf H p else ∅
+  let hit (v : Fin f.natDegree → Fin H) (p : ℕ) : ℝ := if v ∈ B p then 1 else 0
+  have hw := summable_primeTail_terms (factorWeight_nonneg f) hs z
+  have hcard (p : ℕ) : ((B p).card : ℝ) ≤ V * w p := by
+    by_cases hp : z < p ∧ p.Prime
+    · simpa only [w, B, V, ite_eq_left hp] using badAt_card_le hf hd hH p hp.2
+    · simp [B, w, hp]
+  have hB : Summable (fun p => ((B p).card : ℝ)) :=
+    (hw.mul_left V).of_nonneg_of_le (fun _ => by positivity) hcard
+  have hhit (v) : Summable (hit v) := by
+    apply hB.of_nonneg_of_le
+    · intro p; dsimp [hit]; split <;> norm_num
+    · intro p
+      by_cases hv : v ∈ B p
+      · simpa only [hit, ite_eq_left hv] using
+          (show (1 : ℝ) ≤ (B p).card by exact_mod_cast one_le_card.mpr (show (B p).Nonempty from ⟨v,hv⟩))
+      · simp [hit, hv]
+  have hcount (v) (hv : v ∈ G) : (1 : ℝ) ≤ ∑' p, hit v p := by
+    obtain ⟨p, hlarge, hp, g, hg, hgv⟩ := hcover v hv
+    have hmem : v ∈ B p := by
+      have hcond : z < p ∧ p.Prime := ⟨hlarge,hp.out⟩
+      simp only [B, ite_eq_left hcond, badAt, dite_eq_left hp.out, mem_biUnion,
+        mem_filter, mem_univ, true_and]
+      exact ⟨g,hg,hgv⟩
+    simpa only [hit, ite_eq_left hmem] using
+      (hhit v).le_tsum p (fun k _ => by dsimp [hit]; split <;> norm_num)
+  have hsum (p : ℕ) : ∑ v ∈ G, hit v p ≤ ((B p).card : ℝ) := by
+    rw [show (∑ v ∈ G, hit v p) = ((G ∩ B p).card : ℝ) by simp [hit]]
+    exact_mod_cast card_le_card (inter_subset_right : G ∩ B p ⊆ B p)
+  calc
+    (G.card : ℝ) = ∑ _v ∈ G, (1 : ℝ) := by simp
+    _ ≤ ∑ v ∈ G, ∑' p, hit v p := sum_le_sum hcount
+    _ = ∑' p, ∑ v ∈ G, hit v p := (Summable.tsum_finsetSum fun v _ => hhit v).symm
+    _ ≤ ∑' p, V * w p := (summable_sum (s := G) fun v _ => hhit v).tsum_le_tsum
+      (fun p => (hsum p).trans (hcard p)) (hw.mul_left V)
+    _ = _ := tsum_mul_left
 
 end Pollack

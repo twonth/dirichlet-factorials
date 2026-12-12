@@ -159,7 +159,11 @@ theorem box_meets {f : ℤ[X]} (hf : f.Monic) (hdeg : 0 < f.natDegree) {H : ℕ}
   · rw [mk_boxPolynomial]
     exact (quotient_size b (by omega) hu).1
   · rw [mk_boxPolynomial]
-    exact box_not_unit b hH hu
+    -- In the power basis, 1 is θ⁰ and has height 1 < H.
+    let i : Fin f.natDegree := ⟨0, hdeg⟩
+    have hb : b i = 1 := ((AdjoinRoot.powerBasis' hf).basis_eq_pow i).trans (pow_zero _)
+    have hshort : height b (1 : AdjoinRoot f) < H := by rwa [← hb, height_basis]
+    exact fun h => box_not_dvd_of_small_height b hu one_ne_zero hshort h.dvd
 
 private theorem reduction_mk {p : ℕ} {f : ℤ[X]} {g : (ZMod p)[X]}
     (hg : g ∣ f.map (Int.castRingHom _)) (v : ℤ[X]) :

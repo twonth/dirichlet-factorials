@@ -6,7 +6,8 @@ project:
     For each positive modulus, the number of primes in every reduced residue
     class is bounded below by a positive multiple of x/log x for all sufficiently
     large real x. Both the multiple and the threshold depend only on the modulus.
-    The proof uses progression factorials and a sieve for roots of monic polynomials.
+    The proof uses progression factorials and a sieve for polynomial roots.
+    The polynomial-root divergence theorem covers every nonconstant integer polynomial.
   authors: ["OpenAI Codex"]
   license: "NOASSERTION"
 sources:
@@ -30,7 +31,8 @@ status:
     Dirichlet’s quantitative theorem, infinitude of primes and divergence of
     their reciprocal series in every reduced class, and all numbered propositions
     and lemmas of the manuscript. Includes the integral Bézout lift in Lemma
-    5(b) and the order and field-norm interpretation in the adjoining footnote.
+    5(b), the order and field-norm interpretation, and the footnote reducing
+    a nonconstant integer polynomial to a monic polynomial of the same degree.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &standard ["propext", "Classical.choice", "Quot.sound"]
@@ -60,6 +62,11 @@ status:
       axioms: *standard
       sorry_count: 0
       comparator_config: comparator.json
+    - declaration: Pollack.root_primes_of_nonconstant
+      file: AuxiliarySolution.lean
+      axioms: *standard
+      sorry_count: 0
+      comparator_config: comparator.json
 automation:
   methods:
     - method: "agent"
@@ -69,28 +76,29 @@ automation:
       prompting_notes: "The user supplied the LaTeX manuscript and requested a comparator-ready formalization."
 fidelity:
   divergences: >-
-    Natural-number cutoffs handle the finite sums; the final statement accepts
-    real x. Residues are elements of ZMod q, with IsUnit expressing coprimality.
-    LargeReciprocalSums states divergence by unbounded finite sums of positive
-    reciprocals. The averaging argument applies the y/5 lower bound at the real
-    cutoff y = N/p and chooses a finite prime set with reciprocal sum greater
-    than 10φ(q). Lemma 4 uses the vanishing geometric sum at a primitive
-    complex root and evaluates the resulting polynomial divisibility in the
-    target field. The polynomial box uses the exact sum
-    defining C(f). The characteristic of the finite quotient by α gives the
-    least positive integer divisible by α. Abel partial summation gives the
-    all-classes reciprocal corollary by integrating the prime count against
-    1/t² and using the growth of log(log x). The norm criterion and the finite free
-    spanning subring statement hold for every monic f in the Lean proofs.
-    Irreducibility over ℚ makes the rational quotient a number field.
-    For Lemma 2 the bounds on the factorial difference follow by grouping
-    coefficients by parity. The upper bound for the ordinary prime count
-    uses mathlib’s Chebyshev estimate. The restricted Möbius identity is
-    proved by multiplicativity and evaluation at prime powers.
+    Finite sums use floors of real cutoffs. Reduced classes are units in
+    ZMod q, and divergence means that finite reciprocal sums are unbounded.
+    Lemma 2 expands the log-factorial difference as an alternating sum of ψ,
+    uses the first two partial sums, and bounds the two factorial products.
+    The ordinary prime count is split at √x for its upper bound. Its lower
+    bound uses mathlib’s estimate obtained by grouping prime powers by their base.
+    The case q = 1 follows directly from the ordinary count. Lemma 3 uses
+    the finite Möbius product and the real-cutoff factorial estimate.
+    Averaging uses the bound y/5 at y = N/p and the threshold 10φ(q).
+    The reciprocal corollary applies Abel partial summation. Lemma 4 uses the
+    integral minimal polynomial of the complex primitive root and its
+    divisibility into a geometric sum. In Lemma 5 the element 1 has height 1,
+    and the characteristic of the finite quotient gives the least positive
+    integer divisible by α. Proposition 7 compares a positive lower bound on
+    finite products with the full tail over primes above z. The nonmonic
+    reduction uses integral normalization and discards the finitely many prime
+    divisors of the leading coefficient. The norm criterion and the finite free
+    spanning subring hold for every monic f. Irreducibility over ℚ makes the
+    rational quotient a number field.
 review:
   status: "agent-reviewed"
   notes: >-
-    The thirteen configured targets passed Lake comparator on fresh exports with the
+    The seventeen configured targets passed Lake comparator on fresh exports with the
     pinned Windows toolchain, using export mode with sandboxing disabled. The
     default Lean kernel accepted the solution. Individual axiom reports returned
     exactly propext, Classical.choice and Quot.sound for every target. The
@@ -102,9 +110,9 @@ verification:
     Lake built the revised Solution and Challenge, including their auxiliary
     modules. The offline build used package overrides to reuse locally cached
     dependencies; their nine git revisions matched the committed manifest.
-  comparator_config_sha256: "b36790ded165f2d8dab8223a605871087ad5168764f60c56fc929aa4734579b4"
-  challenge_export_sha256: "03b9e7a503593a224fa3bba95d6f6cbf1736a6e811ea8d1711a36a6036059d56"
-  solution_export_sha256: "fef33b26cf98366ee2ff1a33c59bfe1958daaae64e5c9e464fbbcf0e6537b880"
+  comparator_config_sha256: "7f5876ac83c70545070577252f73df3cad4dd30cdf71a43bd945e155b1ca8d66"
+  challenge_export_sha256: "bea47ee1197fbb4d35469380dbcae53b687338378accfd05ce275c7360677f74"
+  solution_export_sha256: "7f5b0ff52c4505090f0e1f791219b152878ecfb4993bf9e2b6fb7cc0b3f75787"
 alignment:
   namespace: Pollack
   statements:
@@ -115,10 +123,16 @@ alignment:
     - {source: "Proposition 1, divergence in the class of one", lean: Pollack.reciprocal_primes_one, module: Solution, status: proved}
     - {source: "Lemma 2(a) and (b)", lean: Pollack.chebyshev_bounds, module: AuxiliarySolution, status: proved}
     - {source: "Log-factorial identity", lean: Pollack.log_factorial_eq_sum_psi, module: Pollack.ChebyshevFactorial, status: proved}
+    - {source: "Lemma 2, alternating expansion of the factorial difference", lean: Pollack.alternating_factorial_identity, module: AuxiliarySolution, status: proved}
+    - {source: "Lemma 2, the two products with factors 4 − 2/j and 4 + 2/j", lean: Pollack.factorial_pair_products, module: Pollack.ChebyshevFactorial, status: proved}
     - {source: "Explicit ordinary prime-counting bounds", lean: Pollack.ordinary_prime_count, module: AuxiliarySolution, status: proved}
+    - {source: "Upper bound for the ordinary prime count, split at √x", lean: Pollack.prime_count_split_at_sqrt, module: AuxiliarySolution, status: proved}
+    - {source: "The ordinary prime count as the case q = 1", lean: Pollack.primeCount_mod_one, module: Pollack.Counting, status: proved}
     - {source: "Progression-factorial interlacing", lean: Pollack.logFactorialAP_sub_le, module: Pollack.Comparison, status: proved}
     - {source: "Expansion of the progression factorial", lean: Pollack.unfold_logFactorialAP, module: Pollack.ComparisonMain, status: proved}
     - {source: "Sifted Möbius identity", lean: Pollack.siftedPsi_eq_sum_log, module: Pollack.ComparisonMain, status: proved}
+    - {source: "Lemma 3, expansion of the finite Möbius product", lean: Pollack.restricted_moebius_product, module: Pollack.ComparisonSieve, status: proved}
+    - {source: "Lemma 3, sum of log(x/d) at a real cutoff", lean: Pollack.sum_log_real_quotient, module: Pollack.Comparison, status: proved}
     - {source: "Lemma 3, comparison", lean: Pollack.progression_comparison, module: AuxiliarySolution, status: proved}
     - {source: "Euler product tail and uniform truncation", lean: Pollack.siftedPsi_truncate, module: Pollack.Truncation, status: proved}
     - {source: "Reduction from the class of one", lean: Pollack.psiAP_lower_of_comparison, module: Pollack.Averaging, status: proved}
@@ -131,10 +145,14 @@ alignment:
     - {source: "Section 4, number-field footnote, integral order", lean: Pollack.order_in_rational_quotient, module: AuxiliarySolution, status: proved}
     - {source: "Section 4, number-field footnote, norm and meeting criterion", lean: Pollack.meeting_norm_criterion, module: AuxiliarySolution, status: proved}
     - {source: "Lemma 5(a), short representatives", lean: Pollack.short_representative, module: Pollack.AlgebraHeight, status: proved}
+    - {source: "Lemma 5, lower bound on the height of a nonzero multiple", lean: Pollack.box_not_dvd_of_small_height, module: Pollack.AlgebraHeight, status: proved}
     - {source: "Lemma 5(b), integral Bézout identity", lean: Pollack.integral_bezout_identity, module: AuxiliarySolution, status: proved}
     - {source: "Lemma 5(b), Bézout identity evaluated at θ", lean: Pollack.bezout_at_adjoined_root, module: Pollack.BezoutLift, status: proved}
     - {source: "Lemma 5(b), existence of a meeting prime", lean: Pollack.box_meets, module: Pollack.AlgebraBox, status: proved}
     - {source: "Lemma 6, box bound for a fixed factor", lean: Pollack.box_factor_bound, module: Pollack.AlgebraBox, status: proved}
     - {source: "Chinese remainder count of surviving box vectors", lean: Pollack.box_crt_card, module: Pollack.BoxCRT, status: proved}
+    - {source: "Proposition 7, box bound by the full prime tail", lean: Pollack.box_prime_tail_bound, module: Pollack.BoxTail, status: proved}
     - {source: "Proposition 7, polynomial-root divergence", lean: Pollack.polynomial_root_divergence, module: Pollack.PolynomialPrimes, status: proved}
     - {source: "Deduction of Proposition 1 from Proposition 7", lean: Pollack.oneClass_of_polynomial, module: Pollack.Algebra, status: proved}
+    - {source: "Nonmonic footnote, rescaling and equivalence of roots", lean: Pollack.monic_reduction, module: AuxiliarySolution, status: proved}
+    - {source: "Nonmonic footnote, divergence for every nonconstant integer polynomial", lean: Pollack.root_primes_of_nonconstant, module: AuxiliarySolution, status: proved}

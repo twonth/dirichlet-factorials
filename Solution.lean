@@ -15,6 +15,11 @@ theorem dirichlet (q : ℕ) (hq : 0 < q) :
     ∃ c > (0 : ℝ), ∃ x₀ : ℝ, ∀ x ≥ x₀, ∀ a : ZMod q, IsUnit a →
       c * (x / Real.log x) ≤ primeCount a x := by
   let : NeZero q := ⟨hq.ne'⟩
+  by_cases h₁ : q = 1
+  · subst q
+    refine ⟨1 / 4, by norm_num, 8, fun x hx a _ => ?_⟩
+    rw [primeCount_mod_one, show (1 / 4 : ℝ) * (x / Real.log x) = x / (4 * Real.log x) by ring]
+    exact (primeCounting_bounds hx).1
   apply primeCount_lower_of_psiAP_lower
   apply psiAP_lower_of_comparison (oneClass_of_polynomial hq polynomial_root_divergence)
   intro P hP a b ha hb N

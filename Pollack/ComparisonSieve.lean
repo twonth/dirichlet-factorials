@@ -18,19 +18,6 @@ def smoothWeight (P : Finset ℕ) : ArithmeticFunction ℝ :=
 def sieveMoebius (P : Finset ℕ) : ArithmeticFunction ℝ :=
   ⟨fun n => if n.Coprime (∏ p ∈ P, p) then (μ n : ℝ) else 0, by simp⟩
 
-private lemma mult_smooth (P : Finset ℕ) : (smoothWeight P).IsMultiplicative := by
-  constructor
-  · change (if 1 ∈ Nat.factoredNumbers P then (1 : ℝ) else 0) = 1
-    simp [Nat.mem_factoredNumbers]
-  · intro m n _
-    have hm : m*n ∈ Nat.factoredNumbers P ↔ m ∈ Nat.factoredNumbers P ∧ n ∈ Nat.factoredNumbers P :=
-      ⟨fun h => ⟨Nat.mem_factoredNumbers_of_dvd h (dvd_mul_right _ _),
-                 Nat.mem_factoredNumbers_of_dvd h (dvd_mul_left _ _)⟩,
-       fun h => Nat.mul_mem_factoredNumbers h.1 h.2⟩
-    change (if _ then _ else _) = (if _ then _ else _) * (if _ then _ else _)
-    simp only [hm]
-    split_ifs <;> simp_all
-
 private lemma mult_sieveMoebius (P : Finset ℕ) : (sieveMoebius P).IsMultiplicative := by
   constructor
   · simp [sieveMoebius]
@@ -47,23 +34,62 @@ private lemma prime_coprime_product {P : Finset ℕ} (hP : ∀ p ∈ P, Nat.Prim
   · rintro hm ⟨r,hr,hpr⟩
     exact hm (((Nat.prime_dvd_prime_iff_eq hp (hP r hr)).mp hpr).symm ▸ hr)
 
-/-- Möbius inversion selects precisely the integers supported on the chosen primes. -/
+/-- Expanding the product over the prime divisors of n outside P gives
+the Möbius sum over divisors coprime to the product of P. -/
+theorem restricted_moebius_product (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p)
+    {n : ℕ} (hn : n ≠ 0) :
+    (∑ d ∈ n.divisors with d.Coprime (∏ p ∈ P, p), (μ d : ℝ)) =
+      ∏ p ∈ n.primeFactors with p ∉ P, (1 - 1 : ℝ) := by
+  classical
+  rw [sum_filter]
+  change (∑ d ∈ n.divisors, sieveMoebius P d) = _
+  calc
+    _ = ∑ d ∈ n.divisors with Squarefree d, sieveMoebius P d := by
+      rw [sum_filter]
+      apply sum_congr rfl
+      intro d _
+      by_cases hd : Squarefree d
+      · simp [hd]
+      · simp [hd, sieveMoebius, moebius_eq_zero_of_not_squarefree hd]
+    _ = ∑ t ∈ n.primeFactors.powerset, ∏ p ∈ t, sieveMoebius P p := by
+      rw [Nat.sum_divisors_filter_squarefree hn, Nat.factors_eq]
+      apply sum_congr rfl
+      intro t ht
+      rw [t.prod_val, Function.id_def]
+      exact (mult_sieveMoebius P).map_prod_of_subset_primeFactors n t (mem_powerset.mp ht)
+    _ = ∏ p ∈ n.primeFactors, (1 + sieveMoebius P p) := (prod_one_add _).symm
+    _ = _ := by
+      rw [prod_filter]
+      apply prod_congr rfl
+      intro p hp
+      have hprime := Nat.prime_of_mem_primeFactors hp
+      by_cases hm : p ∈ P <;>
+        simp [sieveMoebius, prime_coprime_product hP hprime, moebius_apply_prime hprime, hm]
+
+/-- The product has a zero factor unless every prime divisor belongs to P. -/
 theorem sieveMoebius_mul_zeta (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) :
     sieveMoebius P * (ζ : ArithmeticFunction ℝ) = smoothWeight P := by
-  apply (IsMultiplicative.eq_iff_eq_on_prime_powers _
-    ((mult_sieveMoebius _).mul isMultiplicative_zeta.natCast) _ (mult_smooth _)).mpr
-  intro p k hp
-  cases k with
-  | zero => simp [(mult_smooth _).1, (mult_sieveMoebius _).1]
-  | succ k =>
-    have hpow (i : ℕ) : (p ^ (i+1)).Coprime (∏ r ∈ P, r) ↔ p ∉ P :=
-      (Nat.coprime_pow_left_iff (Nat.succ_pos i) _ _).trans (prime_coprime_product hP hp)
-    rw [coe_mul_zeta_apply, Nat.sum_divisors_prime_pow hp, sum_range_succ']
-    change (_ + _) = if p ^ (k+1) ∈ Nat.factoredNumbers P then 1 else 0
-    simp only [Nat.mem_factoredNumbers_iff_primeFactors_subset, Nat.primeFactors_prime_pow (Nat.succ_ne_zero k) hp]
-    by_cases hm : p ∈ P
-    · simp [sieveMoebius, hpow, hm, hp.ne_zero]
-    · simp [sieveMoebius, hpow, hm, hp.ne_zero, moebius_apply_prime_pow hp]
+  classical
+  ext n
+  by_cases hn : n = 0
+  · simp [hn]
+  rw [coe_mul_zeta_apply]
+  have he := restricted_moebius_product P hP hn
+  rw [sum_filter] at he
+  change (∑ d ∈ n.divisors, if d.Coprime (∏ p ∈ P, p) then (μ d : ℝ) else 0) =
+    if n ∈ Nat.factoredNumbers P then 1 else 0
+  rw [he]
+  by_cases hs : n.primeFactors ⊆ P
+  · have hempty : n.primeFactors.filter (· ∉ P) = ∅ := by
+      ext p
+      simp only [mem_filter, notMem_empty, iff_false, not_and, Classical.not_not]
+      exact fun hp => hs hp
+    simp [hempty, Nat.mem_factoredNumbers_iff_primeFactors_subset, hn, hs]
+  · obtain ⟨p,hp,hout⟩ := Finset.not_subset.mp hs
+    have hz := Finset.prod_eq_zero (s := n.primeFactors.filter (· ∉ P))
+      (f := fun _ => (1-1 : ℝ)) (mem_filter.mpr ⟨hp,hout⟩) (sub_self 1)
+    rw [hz]
+    simp [Nat.mem_factoredNumbers_iff_primeFactors_subset, hn, hs]
 
 /-- The restricted convolution identity underlying the comparison of progressions. -/
 theorem sieveMoebius_mul_log (P : Finset ℕ) (hP : ∀ p ∈ P, Nat.Prime p) :
@@ -77,4 +103,3 @@ theorem abs_sieveMoebius_le_one (P : Finset ℕ) (n : ℕ) : |sieveMoebius P n| 
   · simp
 
 end Pollack
-

@@ -3,6 +3,7 @@ module
 public import Pollack.Algebra
 public import Mathlib.Analysis.Normed.Group.InfiniteSum
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.NumberTheory.PrimeCounting
 
 public section
 open Finset
@@ -43,44 +44,66 @@ theorem lower_product (d : ℕ → ℝ) (hd : ∀ n, 0 ≤ d n ∧ d n ≤ 1) (S
     have h := mul_le_mul_of_nonneg_left ih (hd a).1
     nlinarith [mul_nonneg (sub_nonneg.mpr (hd a).2) hs]
 
-/-- Positive local densities stay uniformly positive after multiplication if
-their deficits are summable. The finite initial set may be chosen arbitrarily
-large after excluding a tail of mass one half. -/
-theorem sieve_density_lower (d : ℕ → ℝ) (hd : ∀ n, 0 < d n ∧ d n ≤ 1)
-    (hs : Summable fun n ↦ 1 - d n) :
-    ∃ c : ℝ, 0 < c ∧ ∃ E : Finset ℕ, ∀ S : Finset ℕ, E ⊆ S → c ≤ ∏ n ∈ S, d n := by
-  classical
-  obtain ⟨E, hE⟩ := summable_iff_vanishing_norm.mp hs (1/2) (by norm_num)
-  have hprod : 0 < ∏ n ∈ E, d n := prod_pos fun n _ ↦ (hd n).1
-  refine ⟨(∏ n ∈ E, d n)/2, by positivity, E, fun S hES ↦ ?_⟩
-  have ht := hE (S \ E) sdiff_disjoint
-  rw [Real.norm_eq_abs] at ht
-  have htail := lower_product d (fun n ↦ ⟨(hd n).1.le, (hd n).2⟩) (S \ E)
-  have hhalf : (1/2 : ℝ) ≤ ∏ n ∈ S \ E, d n := by
-    have := le_abs_self (∑ n ∈ S \ E, (1-d n))
-    linarith
-  rw [← prod_sdiff hES]
-  linarith [mul_le_mul_of_nonneg_right hhalf hprod.le]
 
-/-- Contradiction at the end of the box sieve. If every surviving fraction
-is bounded by a fixed multiple of a finite sum of tail weights, the weights
-cannot be summable. -/
-theorem sieve_weights_diverge (d w : ℕ → ℝ) (hd : ∀ n, 0 < d n ∧ d n ≤ 1)
-    (hw : ∀ n, 1 - d n ≤ w n) (C : ℝ) (hC : 0 < C)
-    (hcover : ∀ S : Finset ℕ, 2 ∈ S → ∃ T : Finset ℕ, Disjoint T S ∧
-      ∏ n ∈ S, d n ≤ C * ∑ n ∈ T, w n) : ¬ Summable w := by
+/-- The sum of the weights over all primes strictly greater than z. -/
+@[expose] noncomputable def primeTail (w : ℕ → ℝ) (z : ℕ) : ℝ :=
+  ∑' p : ℕ, if z < p ∧ p.Prime then w p else 0
+
+theorem summable_primeTail_terms {w : ℕ → ℝ} (hw : ∀ p, 0 ≤ w p)
+    (hs : Summable w) (z : ℕ) :
+    Summable (fun p : ℕ => if z < p ∧ p.Prime then w p else 0) := by
+  apply hs.of_nonneg_of_le
+  · intro p; split <;> simp [hw]
+  · intro p; split <;> simp [hw]
+
+open Filter
+open scoped Topology in
+/-- The tails of a summable series of nonnegative prime weights tend to zero. -/
+theorem primeTail_tendsto {w : ℕ → ℝ} (hw : ∀ p, 0 ≤ w p) (hs : Summable w) :
+    Tendsto (primeTail w) atTop (𝓝 0) := by
+  let v (p : ℕ) := if p.Prime then w p else 0
+  have heq (z : ℕ) : primeTail w z = ∑' n : ℕ, v (n + (z + 1)) := by
+    let term (p : ℕ) := if z < p ∧ p.Prime then w p else 0
+    have hsplit := (summable_primeTail_terms hw hs z).sum_add_tsum_nat_add (z + 1)
+    have hzero : ∑ p ∈ range (z+1), term p = 0 := by
+      apply sum_eq_zero
+      intro p hp
+      have hle := Nat.le_of_lt_succ (mem_range.mp hp)
+      simp [term, not_lt.mpr hle]
+    change (∑ p ∈ range (z+1), term p) + (∑' n, term (n+(z+1))) = primeTail w z at hsplit
+    rw [hzero, zero_add] at hsplit
+    rw [← hsplit]
+    apply tsum_congr
+    intro n
+    simp [term, v, show z < n + (z+1) by omega]
+  simp_rw [funext heq]
+  exact (tendsto_sum_nat_add v).comp (tendsto_add_atTop_nat 1)
+
+/-- Once the weight beyond y is less than one half, all later density products
+are at least half the initial product through y. -/
+theorem prime_product_lower {d w : ℕ → ℝ} (hd : ∀ p, 0 < d p ∧ d p ≤ 1)
+    (hw : ∀ p, 0 ≤ w p) (herr : ∀ p, 1 - d p ≤ w p) (hs : Summable w)
+    {y z : ℕ} (hy : primeTail w y < 1/2) (hyz : y ≤ z) :
+    (∏ p ∈ y.primesLE, d p) / 2 ≤ ∏ p ∈ z.primesLE, d p := by
   classical
-  intro hs
-  have hsum := hs.of_nonneg_of_le (fun n ↦ sub_nonneg.mpr (hd n).2) hw
-  obtain ⟨c, hc, E, hE⟩ := sieve_density_lower d hd hsum
-  obtain ⟨F, hF⟩ := summable_iff_vanishing_norm.mp hs (c/C) (div_pos hc hC)
-  obtain ⟨T, hT, hcov⟩ := hcover (insert 2 (E ∪ F)) (mem_insert_self ..)
-  have hdens := hE (insert 2 (E ∪ F)) (subset_union_left.trans (subset_insert ..))
-  have ht := hF T (hT.mono_right (subset_union_right.trans (subset_insert ..)))
-  rw [Real.norm_eq_abs] at ht
-  exact (not_lt_of_ge (hdens.trans hcov))
-    (by rw [mul_comm]; exact (lt_div_iff₀ hC).mp ((le_abs_self _).trans_lt ht))
+  have hsub : y.primesLE ⊆ z.primesLE := fun _ hp =>
+    Nat.mem_primesLE.mpr ⟨(Nat.le_of_mem_primesLE hp).trans hyz, Nat.prime_of_mem_primesLE hp⟩
+  let S := z.primesLE \ y.primesLE
+  have hdef : ∑ p ∈ S, (1 - d p) ≤ primeTail w y := by
+    calc
+      _ ≤ ∑ p ∈ S, (if y < p ∧ p.Prime then w p else 0) := by
+        apply sum_le_sum
+        intro p hp
+        obtain ⟨hpz, hpy⟩ := mem_sdiff.mp hp
+        have hpr := Nat.prime_of_mem_primesLE hpz
+        have hlt : y < p := lt_of_not_ge fun hle => hpy (Nat.mem_primesLE.mpr ⟨hle, hpr⟩)
+        simpa only [hlt, hpr, and_self, ite_true] using herr p
+      _ ≤ _ := (summable_primeTail_terms hw hs y).sum_le_tsum S (by
+        intro p _; split <;> simp [hw])
+  have hprod := lower_product d (fun p => ⟨(hd p).1.le, (hd p).2⟩) S
+  have hhalf : (1/2 : ℝ) ≤ ∏ p ∈ S, d p := by linarith
+  have hpos : 0 < ∏ p ∈ y.primesLE, d p := prod_pos fun p _ => (hd p).1
+  rw [← prod_sdiff hsub]
+  linarith [mul_le_mul_of_nonneg_right hhalf hpos.le]
 
 end Pollack
-
-

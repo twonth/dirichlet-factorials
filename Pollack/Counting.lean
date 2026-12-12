@@ -9,6 +9,15 @@ namespace Pollack
 
 open Filter Real
 
+/-- Modulo one the sole residue class contains every prime. -/
+theorem primeCount_mod_one (a : ZMod 1) (x : ℝ) :
+    primeCount a x = Nat.primeCounting ⌊x⌋₊ := by
+  rw [← Nat.primesLE_card_eq_primeCounting, Nat.primesLE_eq_filter_Icc_one]
+  unfold primeCount
+  congr 1
+  ext p
+  simp [Subsingleton.elim (p : ZMod 1) a]
+
 /-- A uniform linear lower bound for the weighted count implies the claimed prime count. -/
 theorem primeCount_lower_of_psiAP_lower {q : ℕ}
     (h : ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop, ∀ a : ZMod q, IsUnit a →

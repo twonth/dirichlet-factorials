@@ -66,13 +66,17 @@ private lemma scaledLog_eq_zero {q d N : ℕ} {a : ZMod q}
     exact hd (isUnit_of_mul_isUnit_left (he ▸ ha))
   simp [h]
 
-/-- Lemma 3 of the manuscript, at integer cutoffs. -/
-theorem siftedPsi_compare {q : ℕ} [NeZero q] (P : Finset ℕ) (a b : ZMod q) (N : ℕ)
-    (hP : ∀ p ∈ P, p.Prime ∧ (p : ZMod q) = 1) (ha : IsUnit a) (hb : IsUnit b) :
-    |siftedPsi P a N - siftedPsi P b N| ≤ N := by
+/-- Lemma 3. For a real cutoff the error at d is at most log(x/d).
+The sum of these errors is bounded by the exponential series. -/
+theorem siftedPsi_compare_real {q : ℕ} [NeZero q] (P : Finset ℕ) (a b : ZMod q)
+    (hP : ∀ p ∈ P, p.Prime ∧ (p : ZMod q) = 1) (ha : IsUnit a) (hb : IsUnit b)
+    {x : ℝ} (hx : 0 ≤ x) :
+    |siftedPsi P a ⌊x⌋₊ - siftedPsi P b ⌊x⌋₊| ≤ x := by
+  let N := ⌊x⌋₊
+  change |siftedPsi P a N - siftedPsi P b N| ≤ x
   rw [siftedPsi_eq_sum_log P a N hP, siftedPsi_eq_sum_log P b N hP, ← sum_sub_distrib]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun d hd => ?_).trans
-    (sum_log_quotient_le N))
+  obtain ⟨hsum, hbound⟩ := sum_log_real_quotient hx
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun d hd => ?_).trans (hsum.le.trans hbound))
   rw [← mul_sub, abs_mul]
   have hD : |scaledLog d a (N/d) - scaledLog d b (N/d)| ≤ Real.log (N/d : ℕ) := by
     by_cases hu : IsUnit (d : ZMod q)
@@ -82,15 +86,15 @@ theorem siftedPsi_compare {q : ℕ} [NeZero q] (P : Finset ℕ) (a b : ZMod q) (
     · rw [scaledLog_eq_zero hu ha, scaledLog_eq_zero hu hb, sub_self, abs_zero]
       apply Real.log_nonneg
       exact_mod_cast Nat.div_pos (mem_Icc.mp hd).2 (mem_Icc.mp hd).1
-  simpa using mul_le_mul (abs_sieveMoebius_le_one P d) hD (abs_nonneg _) zero_le_one
+  have he := mul_le_mul (abs_sieveMoebius_le_one P d) hD (abs_nonneg _) zero_le_one
+  exact (by simpa only [one_mul] using he : _ ≤ Real.log (N / d : ℕ)).trans
+    (log_nat_quotient_le (Nat.floor_le hx) hd)
 
-/-- The comparison for the real cutoff in the paper. -/
-theorem siftedPsi_compare_real {q : ℕ} [NeZero q] (P : Finset ℕ) (a b : ZMod q)
-    (hP : ∀ p ∈ P, p.Prime ∧ (p : ZMod q) = 1) (ha : IsUnit a) (hb : IsUnit b)
-    {x : ℝ} (hx : 0 ≤ x) :
-    |siftedPsi P a ⌊x⌋₊ - siftedPsi P b ⌊x⌋₊| ≤ x :=
-  (siftedPsi_compare P a b _ hP ha hb).trans (Nat.floor_le hx)
+/-- Lemma 3 specialized to the integer cutoff used by the averaging argument. -/
+theorem siftedPsi_compare {q : ℕ} [NeZero q] (P : Finset ℕ) (a b : ZMod q) (N : ℕ)
+    (hP : ∀ p ∈ P, p.Prime ∧ (p : ZMod q) = 1) (ha : IsUnit a) (hb : IsUnit b) :
+    |siftedPsi P a N - siftedPsi P b N| ≤ N := by
+  simpa only [Nat.floor_natCast] using
+    (siftedPsi_compare_real P a b hP ha hb (show (0 : ℝ) ≤ N by positivity))
 
 end Pollack
-
-

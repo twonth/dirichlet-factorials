@@ -1,6 +1,8 @@
 module
 
 public import Pollack.Definitions
+public import Pollack.PolynomialDefinitions
+public import Mathlib.RingTheory.Polynomial.IntegralNormalization
 public import Mathlib.NumberTheory.Chebyshev
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
@@ -56,6 +58,27 @@ theorem meeting_norm_criterion {f a : ℤ[X]} (hf : f.Monic) {p : ℕ} [Fact p.P
     ∃ k : ℤ, Algebra.norm ℚ
       (AdjoinRoot.mk (f.map (Int.castRingHom ℚ)) (a.map (Int.castRingHom ℚ))) =
         (p : ℚ) * (k : ℚ) := by
+  sorry
+
+theorem alternating_factorial_identity (N : ℕ) :
+    Real.log (N.factorial : ℝ) - 2 * Real.log ((N / 2).factorial : ℝ) =
+      ∑ j ∈ Finset.range N, (-1 : ℝ) ^ j * Chebyshev.psi (N / (j + 1) : ℕ) := by
+  sorry
+
+theorem prime_count_split_at_sqrt {x : ℝ} (hx : 1 < x) :
+    (Nat.primeCounting ⌊x⌋₊ : ℝ) ≤ Real.sqrt x + 2 * Chebyshev.psi x / Real.log x := by
+  sorry
+
+theorem monic_reduction (f : ℤ[X]) (hf : 0 < f.natDegree) :
+    let c := f.leadingCoeff
+    let g := f.integralNormalization
+    g.Monic ∧ g.natDegree = f.natDegree ∧
+      g.comp (C c * X) = C (c ^ (f.natDegree - 1)) * f ∧
+      ∀ p : ℕ, ¬ (p : ℤ) ∣ c → (RootPrime g p ↔ RootPrime f p) := by
+  sorry
+
+theorem root_primes_of_nonconstant (f : ℤ[X]) (hf : 0 < f.natDegree) :
+    LargeReciprocalSums (RootPrime f) := by
   sorry
 
 end Pollack
