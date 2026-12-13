@@ -1,5 +1,6 @@
 \documentclass[11pt,reqno,letterpaper]{amsart}
-\usepackage[hmargin=1.2in,vmargin=1.1in]{geometry}
+\usepackage[hmargin=1.125in,vmargin=1.05in]{geometry}
+\usepackage{microtype}
 \usepackage{lmodern,amssymb}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Just the fact(orial)s, ma'am: a simple proof of Dirichlet's theorem on primes in progressions},pdfauthor={Paul Pollack}}
@@ -26,20 +27,20 @@ We prove Dirichlet's theorem in the following quantitative form: For every \(q\g
 \[
  \#\{\text{primes }p\le x:p\equiv a\pmod q\}\gg_q x/\log x \qquad (x>x_0(q)).
 \]
-The proof avoids both Dirichlet characters and any version of Selberg's symmetry formula, proceeding instead through an analysis of ``progression factorials'': products of initial segments of arithmetic progressions with common difference \(q\). We deduce this bound for every such class from the divergence of \(\sum_{p\equiv1\bmod q}1/p\).
+The proof avoids both Dirichlet characters and any version of Selberg's symmetry formula, proceeding instead through an analysis of ``progression factorials,'' products of initial segments of arithmetic progressions with common difference \(q\). The key analytic input is the divergence of \(\sum_{p\equiv1\bmod q}1/p\), which we deduce from a more general result on roots of polynomials modulo primes.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 In 1837, Dirichlet \cite{dirichlet} showed that for every positive integer $q$ and every integer $a$ coprime to $q$, there are infinitely many primes $p\equiv a\pmod{q}$. 
 %The influence of Dirichlet's theorem and its proof cannot be overstated.
-Dirichlet's proof was a pioneering application of harmonic analysis to a question about the uniform distribution of primes (via Fourier analysis on the finite groups $(\Z/q\Z)^{\times}$) as well as the first systematic use of a family of $L$-functions. Both are now ubiquitous in analytic number theory.
+Dirichlet's proof was a pioneering application of harmonic analysis (specifically, Fourier analysis on the finite groups \((\Z/q\Z)^{\times}\)) to a question about the uniform distribution of primes, as well as the first systematic use of a family of \(L\)-functions. Both are now ubiquitous in analytic number theory.
 
-A simple statement calls out for a simple proof. Several special cases of Dirichlet's theorem can be treated by algebraic arguments in the style of Euclid's proof. For instance, Schur \cite{schur} showed that when $a^2\equiv 1\pmod{q}$, a single sufficiently large prime in the progression $a\bmod q$ suffices to run such an argument. A converse of sorts was later proved by Murty \cite{murty} (see also Murty and Thain \cite[Theorems 1 and 6]{murty-thain}).
+A simple statement calls for a simple proof. Several special cases of Dirichlet's theorem succumb to algebraic arguments in the style of Euclid. In fact, Schur \cite{schur} showed how to run such an argument whenever \(a^2\equiv 1\pmod{q}\), provided one has in hand a single sufficiently large prime \(p\equiv a\pmod{q}\). A converse of sorts was later proved by Murty \cite{murty} (see also Murty and Thain \cite[Theorems 1 and 6]{murty-thain}).
 
-In the mid-nineteenth century, Chebyshev \cite[\S\S II--III]{chebyshev} realized how to extract information on the distribution of primes from an analysis of factorials. We have good estimates for the size of $n!$ (e.g., Stirling's formula), and we understand its prime factorization (Legendre \cite[p.~8]{legendre}). Comparing the two, one can show that $\pi(x)$ has order of magnitude $x/\log{x}$. We give a version of the argument in \S\ref{sec:cheb}.
+In the mid-nineteenth century, Chebyshev \cite[\S\S II--III]{chebyshev} demonstrated how to extract information on the distribution of primes from an analysis of factorials. We have good estimates for the size of $n!$ (e.g., Stirling's formula), and we understand its prime factorization (Legendre \cite[p.~8]{legendre}). Putting the two together, one can show that \(\pi(x)\) has order of magnitude \(x/\log{x}\). We give a version of the argument in \S\ref{sec:cheb}.
 
-One might try to extract information on primes in progressions mod $q$ from \emph{progression factorials}, meaning products of initial segments of arithmetic progressions with common difference $q$. This approach was floated by Sylvester \cite[pp.~19, 87]{sylvester} and pursued by Bang \cite{bang,bang37}, Ricci \cite{ricci33,ricci34}, Erd\H{o}s, and Roux \cite{roux} (see also Moree \cite{moree}). The most comprehensive result obtained this way is due to Erd\H{o}s \cite[\S4 and \S7, Satz~2]{erdos}, who proved the lower bound in the theorem below whenever \(\sum_{p<q,\,p\nmid q}1/p<1\). This includes, for example, $q=210$.
+One might hope to learn something about primes in progressions mod \(q\) by studying \emph{progression factorials}, meaning products of initial segments of arithmetic progressions with common difference \(q\). This approach was floated by Sylvester \cite[pp.~19, 87]{sylvester} and pursued by Bang \cite{bang,bang37}, Ricci \cite{ricci33,ricci34}, Erd\H{o}s, and Roux \cite{roux} (see also Moree \cite{moree}). The most comprehensive result obtained this way is due to Erd\H{o}s \cite[\S4 and \S7, Satz~2]{erdos}, who proved the lower bound in the theorem below whenever \(\sum_{p<q,\,p\nmid q}1/p<1\). This includes, for example, $q=210$.
 
 In this paper, we explain how progression factorials can be used to obtain the same bound for every $q$.
 
@@ -50,29 +51,34 @@ Fix \(q\ge1\). For every \(a\) coprime to \(q\) and all sufficiently large \(x\)
 \]
 In particular, every coprime residue class modulo \(q\) contains infinitely many primes.
 \end{dirthm}
-Here and throughout, \(p\) denotes a prime. We write $A\ll B$ to mean $|A|\le c|B|$ for some constant $c>0$, and $A\gg B$ to mean $B\ll A$. We indicate allowed dependence by a subscript. For instance, $\gg_q$ means that the constant may depend on $q$.
+Here and throughout, \(p\) denotes a prime. We write \(A\ll B\) or \(A=O(B)\) to mean \(|A|\le c|B|\) for some constant \(c>0\), and \(A\gg B\) to mean \(B\ll A\). We indicate allowed dependence by a subscript. For instance, $\gg_q$ means that the constant may depend on $q$.
 
-The above form of Dirichlet's theorem immediately implies, by partial summation, the divergence of $\sum_{p\equiv a\pmod{q}}1/p$ for every $a$ coprime to $q$. Using progression factorials, we give a short proof in \S\ref{sec:compare} that the divergence of $\sum_{p\equiv 1\pmod{q}}1/p$ suffices to recover our form of Dirichlet's theorem in full. That is, we reduce Dirichlet's theorem to the following proposition.
+
+Our form of Dirichlet's theorem immediately implies, by partial summation, the divergence of $\sum_{p\equiv a\pmod{q}}1/p$ for every $a$ coprime to $q$. More surprisingly, the divergence of this series for $a=1$ alone suffices to recover the theorem in full. Using progression factorials, we give a short proof in \S\ref{sec:compare} that Dirichlet's theorem reduces to the following proposition.
 
 \begin{prop}\label{prop:diverge}
 For every \(q\ge1\), the series \(\sum_{p\equiv1\bmod q}1/p\) diverges.
 \end{prop}
 
-There are already ``elementary'' proofs of Dirichlet's theorem based on estimates similar to Proposition~\ref{prop:diverge}. See, for instance, Selberg \cite[Lemma~1 and \S6]{selberg} and Shapiro \cite[\S\S5--6]{shapiro}, and compare Granville \cite[Theorem~1]{granville}.
+There are already ``elementary'' proofs of Dirichlet's theorem based on divergence results akin to Proposition~\ref{prop:diverge}. See, for instance, Selberg \cite[Lemma~1 and \S6]{selberg} and Shapiro \cite[\S\S5--6]{shapiro}, and compare Granville \cite[Theorem~1]{granville}.
 Shapiro's argument is particularly close in spirit to ours. From the divergence of $\sum_{p\equiv1\pmod q}(\log p)/p$, he deduces that every coprime residue class modulo $q$ contains infinitely many primes. Our reduction of Dirichlet's theorem to Proposition~\ref{prop:diverge} seems significantly simpler than these earlier arguments.
 
-We deduce Proposition~\ref{prop:diverge} from a general result about roots of polynomials modulo primes. Let $f(T)\in\Z[T]$ be a nonconstant monic polynomial, and let $\mathcal{P}(f)$ be the set of primes $p$ for which $f$ has a root mod $p$. Then $\sum_{p\in\mathcal{P}(f)}1/p$ diverges. This follows easily from standard results in algebro-analytic number theory (see Landau \cite[p.~152, eq.~(120)]{landau}, and compare \cite[Ch.~1, Exercise~18]{pollack-book}). We provide a proof independent of ideal theory, fulfilling a wish of Erd\H{o}s.\footnote{Writing $\nu(p)$ for the number of roots of an irreducible integer polynomial $f$ modulo $p$, Erd\H{o}s \cite[p.~214]{erdos65} wrote, ``I often tried without success to prove without using ideal theory that $\sum_{\nu(p)>0}1/p=\infty$.'' Erd\H{o}s allows $f$ to have arbitrary leading coefficient, but the monic case suffices. Indeed, if $f$ has degree $h$ and leading coefficient $c$, then $c^{h-1}f(T/c)$ is monic in $\Z[T]$ and, for every $p\nmid c$, has a root modulo $p$ exactly when $f$ does.} The argument assumes only the rudiments of ring and field theory, although experts will recognize ideals lurking just below the surface.
-
-
+We deduce Proposition~\ref{prop:diverge} from a general result about roots of polynomials modulo primes. Let $f(T)\in\Z[T]$ be a nonconstant monic polynomial, and let $\mathcal{P}(f)$ be the set of primes $p$ for which $f$ has a root mod $p$. Then $\sum_{p\in\mathcal{P}(f)}1/p$ diverges. This follows easily from standard results in algebro-analytic number theory (see Landau \cite[p.~152, eq.~(120)]{landau}, and compare \cite[Ch.~1, Exercise~18]{pollack-book}). What is new here is a proof that dispenses with ideal theory, fulfilling a wish of Erd\H{o}s.\footnote{Writing $\nu(p)$ for the number of roots of an irreducible integer polynomial $f$ modulo $p$, Erd\H{o}s \cite[p.~214]{erdos65} remarks, ``\dots\ [Shapiro, in proving the prime ideal theorem,]
+has to use algebraic number theory, that is, the theory
+of ideals. \dots\ I often tried without success to prove without using ideal theory that $\sum_{\nu(p)>0}1/p=\infty$.'' Our restriction to monic polynomials entails no loss of generality
+here. Indeed, if $f$ has degree $h$ and leading coefficient $c$,
+then $c^{h-1}f(T/c)$ is monic in $\Z[T]$ and, for every $p\nmid c$,
+has a root modulo $p$ exactly when $f$ does.} The argument assumes only the rudiments of ring and field theory. Although experts will recognize ideals lurking just below the surface, we make no use of ideal theory in Erd\H{o}s's sense.
+% It is worth pointing out that despite the starring role played by the divergence of a series, our proof can be carried out entirely with finite sums and products.
 \subsection*{Use of AI tools} All novel mathematical ideas should be attributed to ChatGPT Astra 6.2: This is intended as a work of exposition rather than research in the pre-2026 sense.
 
-The paper was drafted primarily by Astra and Claude. The final product emerged through a process of successive refinement, with the models tweaking the output in response to the human author's critiques and requests.
+The paper was drafted primarily by Astra and Claude. The final product emerged through a (somewhat lengthy) process of successive refinement, with the models tweaking the output in response to the human author's critiques and requests.
 
 {P.\,P.} thanks OpenAI and Anthropic for providing complimentary access through the ChatGPT for Academic Researchers program and the Claude Team plan for scientists, respectively.
  
 \section{Standard facts and the order of \texorpdfstring{$\pi(x)$}{π(x)}}\label{sec:cheb}
  
-We write \(\Lambda\) for von Mangoldt's function, so that \(\Lambda(p^k)=\log p\) for \(k\ge1\) and \(\Lambda(n)=0\) otherwise. Put \(\psi(x)=\sum_{n\le x}\Lambda(n)\). We bound \(\psi(x)\) above and below using \eqref{eq:factorial}, which expresses \(\log(\lfloor x\rfloor!)\) in terms of \(\psi\), and simple estimates for ratios of factorials.
+We write \(\Lambda\) for von Mangoldt's function, so that \(\Lambda(p^k)=\log p\) for \(k\ge1\) and \(\Lambda(n)=0\) otherwise. Put \(\psi(x)=\sum_{n\le x}\Lambda(n)\). We bound \(\psi(x)\) above and below by combining \eqref{eq:factorial}, which expresses \(\log(\lfloor x\rfloor!)\) in terms of \(\psi\), with simple estimates for ratios of factorials.
  
 \begin{lem}\label{lem:cheb}
 \leavevmode
@@ -91,7 +97,7 @@ The terms with \(j\) even sum to \(L(x/2)\). So subtracting \(2L(x/2)\) reverses
 \[
  D(x):=L(x)-2L(x/2)=\psi(x)-\psi(x/2)+\psi(x/3)-\psi(x/4)+\cdots.
 \]
-Since the terms decrease in absolute value, the first gives an upper bound, the first two a lower bound. Thus
+Since the terms decrease in absolute value, the first gives an upper bound and the sum of the first two a lower bound. Thus
 \[
  \psi(x)-\psi(x/2)\le D(x)\le\psi(x).
 \]
@@ -102,7 +108,7 @@ Now let \(n=\lfloor x/2\rfloor\), so that \(\lfloor x\rfloor\) is either \(2n\) 
  \qquad\text{and}\qquad
  \frac{(2n+1)!}{(n!)^2}=\prod_{j=1}^n\left(4+\frac2j\right)\le 6^n.
 \]
-As \(e^{D(x)}=\lfloor x\rfloor!/(n!)^2\), it follows that \(n\log2\le D(x)\le n\log6\).
+As \(\mathrm{e}^{D(x)}=\lfloor x\rfloor!/(n!)^2\), it follows that \(n\log2\le D(x)\le n\log6\).
  
 To prove (\ref{part:cheb-upper}), note that \(\psi(x)-\psi(x/2)\le (x/2)\log6\). Apply this at \(x,x/2,x/4,\ldots\) and add. The left side telescopes, giving \(\psi(x)\le (x/2+x/4+\cdots)\log6=x\log6<3x\). For (\ref{part:cheb-lower}), if \(x\ge8\), then \(n>x/2-1\ge3x/8\). Hence \(\psi(x)\ge D(x)\ge n\log2>\tfrac38 x\log2>\tfrac14x\).
 \end{proof}
@@ -116,7 +122,7 @@ How much can a single prime contribute to \(\psi(x)\)? If \(p^k\) is the largest
  
 We have just proved that \(\pi(x)\) has order \(x/\log x\) for large \(x\), so in proving Dirichlet's theorem we may assume \(q\ge2\). We write \(\psi_b(x)\) for the sum defining \(\psi(x)\) restricted to \(n\equiv b\pmod q\). When \(\gcd(b,q)=1\), we let \(\inv b\) denote an inverse of \(b\) modulo \(q\).
  
-Let \(F_b(y)\) be the product of the positive integers \(n\le y\) with \(n\equiv b\pmod q\). Our starting point is the observation that \(\log F_b(y)\) varies little with \(b\). Indeed, the members of distinct residue classes \(b\) and \(c\) alternate as one moves through the positive integers. Thus \(\log F_b(y)-\log F_c(y)\) is an alternating sum of nonnegative logarithms in increasing order, bounded in absolute value by its largest term. Therefore
+Let \(F_b(y)\) be the product of the positive integers \(n\le y\) with \(n\equiv b\pmod q\). Our starting point is the observation that \(\log F_b(y)\) varies little with \(b\). Indeed, the members of distinct residue classes \(b\) and \(c\) alternate as one moves through the positive integers. Thus \(\log F_b(y)-\log F_c(y)\) is an alternating sum whose terms increase in magnitude. Such a sum is bounded in absolute value by its largest term, so that
 \begin{equation}\label{eq:erdos}
  |\log F_b(y)-\log F_c(y)|\le\log y\qquad(y\ge1).
 \end{equation}
@@ -130,7 +136,7 @@ Let \(P\) be a product of distinct primes \(p\equiv1\pmod q\), and let \(\mathca
 \[
  E_b(x)=\sum_{s\in\mathcal S}\psi_b(x/s).
 \]
-Every \(s\in\mathcal S\) satisfies \(\psi_{b\inv s}=\psi_b\), and the identity
+For every \(s\in\mathcal S\), we have \(\psi_{b\overline{s}}=\psi_b\). Moreover, the identity
 \[
  \sum_{d\mid n,\,\gcd(d,P)=1}\mu(d)
  =\prod_{p\mid n,\,p\nmid P}(1-1)
@@ -139,23 +145,24 @@ Every \(s\in\mathcal S\) satisfies \(\psi_{b\inv s}=\psi_b\), and the identity
 picks out the terms with \(n\in\mathcal S\). Writing \(n=dj\) and using \eqref{eq:unfold} in the last step gives
 \begin{equation}\label{eq:identity}
 \begin{aligned}
- E_b(x)
- &=\sum_{\substack{n\le x\\\gcd(n,q)=1}}\psi_{b\inv n}\Bigl(\frac xn\Bigr)\sum_{\substack{d\mid n\\\gcd(d,P)=1}}\mu(d)\\
+ E_b(x) 
+ &=\sum_{n \in \mathcal S} \psi_{b\inv n}(x/n) = \sum_{\substack{n\le x\\\gcd(n,q)=1}}\psi_{b\inv n}\Bigl(\frac xn\Bigr)\sum_{\substack{d\mid n\\\gcd(d,P)=1}}\mu(d)\\
  &=\sum_{\substack{d\le x\\\gcd(d,Pq)=1}}\mu(d)\sum_{\substack{j\le x/d\\\gcd(j,q)=1}}\psi_{b\inv d\,\inv j}\Bigl(\frac{x/d}{j}\Bigr)
  =\sum_{\substack{d\le x\\\gcd(d,Pq)=1}}\mu(d)\log F_{b\inv d}\Bigl(\frac xd\Bigr).
 \end{aligned}
 \end{equation}
+
  
 \begin{lem}\label{lem:compare}
 For every such \(P\), all \(b,c\) coprime to \(q\), and all \(x>0\), we have \(|E_b(x)-E_c(x)|\le x\).
 \end{lem}
  
 \begin{proof}
-Subtract the two instances of \eqref{eq:identity}. By \eqref{eq:erdos}, the logarithms in the \(d\)th terms differ by at most \(\log(x/d)\). With \(n=\lfloor x\rfloor\), we get
+Subtract the two instances of \eqref{eq:identity}. By \eqref{eq:erdos}, the logarithms corresponding to a given \(d\) differ by at most \(\log(x/d)\). With \(n=\lfloor x\rfloor\), we get
 \[
  |E_b(x)-E_c(x)|\le\sum_{d\le x}\log\frac xd=\log\frac{x^n}{n!}\le x,
 \]
-since \(x^n/n!\) is a term in the power series for \(e^x\).
+since \(x^n/n!\) is a term in the power series for \(\mathrm{e}^x\).
 \end{proof}
  
 \begin{proof}[Proof of Dirichlet's theorem]
@@ -183,7 +190,7 @@ for all $x$ sufficiently large in terms of $q$.
  
 \section{\texorpdfstring{Primes congruent to \(1\) modulo \(q\): Proof of Proposition \ref{prop:diverge}}{Primes congruent to 1 modulo q}}\label{sec:one}
  
-To prove Proposition~\ref{prop:diverge}, consider the minimal polynomial \(\Phi\) of \(\zeta=e^{2\pi i/q}\) over \(\mathbb Q\). Since \(\Phi\) divides \(T^q-1\), Gauss's lemma shows that \(\Phi\in\mathbb Z[T]\). As \(\Phi\) is monic, it then divides (in \(\mathbb Z[T]\)) every integer polynomial vanishing at \(\zeta\).
+To prove Proposition~\ref{prop:diverge}, consider the minimal polynomial \(\Phi\) of \(\zeta=\mathrm{e}^{2\pi i/q}\) over \(\mathbb Q\). Since \(\Phi\) divides \(T^q-1\), Gauss's lemma shows that \(\Phi\in\mathbb Z[T]\). As \(\Phi\) is monic, every integer polynomial vanishing at \(\zeta\) is divisible by \(\Phi\) in \(\mathbb Z[T]\).
  
 \begin{lem}\label{lem:root-order}
 In a field of characteristic \(p\nmid q\), every root of \(\Phi\) has multiplicative order \(q\). In particular, if \(p\nmid q\) and \(\Phi\) has a root modulo \(p\), then \(p\equiv1\pmod q\).
@@ -197,9 +204,9 @@ Let \(r\) be such a root. Since \(\Phi\mid T^q-1\), the order \(d\) of \(r\) div
 The sum is divisible by \(\Phi\), so it vanishes when we plug in \(T=r\). But each of its \(q/d\) terms equals \(1\). Hence \(p\mid q/d\), contrary to \(p\nmid q\). It follows that \(d=q\). In particular, if \(\Phi\) has a root in \(\mathbb F_p\), Lagrange's theorem gives \(q\mid\#\mathbb F_p^\times=p-1\).
 \end{proof}
  
-In view of Lemma~\ref{lem:root-order}, it is enough to show that the primes modulo which \(\Phi\) has a root have a divergent reciprocal sum. The main result of this section, Proposition~\ref{prop:poly-roots} below, establishes this for every monic \(f\in\mathbb Z[T]\) of degree \(h\ge1\). Recall that \(\mathcal P(f)\) denotes the set of primes modulo which \(f\) has a root.
+In view of Lemma~\ref{lem:root-order}, it is enough to show that the primes modulo which \(\Phi\) has a root have a divergent reciprocal sum. The main result of this section, Proposition~\ref{prop:poly-roots} below, establishes this for every monic \(f\in\mathbb Z[T]\) of degree \(h\ge1\). 
 
-Our proof is modeled on an elegant argument of Pinasco \cite[Theorem~2]{pinasco} for the divergence of $\sum_p 1/p$. Assuming $\sum_{p} 1/p < \infty$, Pinasco shows by an elementary sieve argument that a positive proportion of the positive integers have no prime divisor---absurd! (See also \cite{pollack}.) We will sieve polynomials of degree less than \(h\) in much the same way. Their coefficients range over a box, and at each prime \(p\) we discard the polynomials that share an irreducible factor with \(f\) modulo \(p\).
+Our proof is modeled on an elegant argument of Pinasco \cite[Theorem~2]{pinasco} for the divergence of $\sum_p 1/p$. Assuming $\sum_{p} 1/p < \infty$, Pinasco shows by an elementary sieve argument that a positive proportion of the natural numbers have no prime divisor---absurd! (See also \cite{pollack}.) We will sieve polynomials of degree less than \(h\) in much the same way. Their coefficients range over a box, and at each prime \(p\) we discard the polynomials that share an irreducible factor with \(f\) modulo \(p\).
  
 Put \(R=\mathbb Z[T]/(f)=\mathbb Z[\theta]\), where \(\theta\) is the class of \(T\). As \(f\) is monic, each \(\alpha\in R\) has a unique representation in the form \(\sum_{i=0}^{h-1}a_i\theta^i\), where each \(a_i\in\mathbb Z\). We define the \emph{height} of \(\alpha\) by \(\|\alpha\|=\max_i|a_i|\). Expanding the product of \(\alpha\) with \(\beta=\sum_{j=0}^{h-1}b_j\theta^j\) gives
 \[
@@ -208,15 +215,16 @@ Put \(R=\mathbb Z[T]/(f)=\mathbb Z[\theta]\), where \(\theta\) is the class of \
 \]
 For each integer \(H\ge2\), put \(K=2CH\) and consider the box of \(H^h\) elements
 \[
- \mathcal B_H=\left\{K+\sum_{i=0}^{h-1}u_i\theta^i\;:\;u_i\in\{0,1,\ldots,H-1\}\right\}.
+ \mathcal B_H=\left\{K+\sum_{i=0}^{h-1}u_i\theta^i\;:\;u_i\in\{0,1,\ldots,H-1\}\right\} \subseteq R.
 \]
+The shift by $K$ in the definition of $\mathcal B_H$ ensures
+(among other things) that no element of $\mathcal B_H$ is a unit
+in $R$. See the proof of Lemma~\ref{lem:meets}.
  
-If $g$ is a monic irreducible factor of $f$ modulo a prime $p$, reduction maps $R$ onto the field \(k_g:=\mathbb F_p[T]/(g)\) of size \(p^{\deg g}\), sending \(a(\theta)\) to the class of \(\bar a\) modulo \(g\) for \(a\in\mathbb Z[T]\). (Here bars are used for reduction mod $p$.) The map is well defined since changing \(a\) by a multiple of \(f\) changes \(\bar a\) by a multiple of \(g\). We say that \(\alpha\in R\) and \(f\) \emph{meet modulo \(p\)} if \(\alpha\) maps to zero in some \(k_g\). When \(\alpha=a(\theta)\), this means that \(\bar a\) and \(\bar f\) have a common irreducible factor in \(\mathbb F_p[T]\).\footnote{For the algebraic number theorists in the room: If $f$ is irreducible over $\mathbb{Q}$, then $R$ is an order in the number field $L=\mathbb{Q}[T]/(f)$. One can show that $\alpha$ and $f$ meet modulo $p$ precisely when $p\mid N_{L/\mathbb{Q}}(\alpha)$.}
+If $g$ is a monic irreducible factor of $f$ modulo a prime $p$, reduction maps $R$ onto the field \(k_g:=\mathbb F_p[T]/(g)\) of size \(p^{\deg g}\), sending \(a(\theta)\) to the class of \(\bar a\) modulo \(g\) for \(a\in\mathbb Z[T]\). (Here bars denote reduction mod $p$.) The map is well defined since changing \(a\) by a multiple of \(f\) changes \(\bar a\) by a multiple of \(g\). We say that \(\alpha\in R\) and \(f\) \emph{meet modulo \(p\)} if \(\alpha\) maps to zero in some \(k_g\). When \(\alpha=a(\theta)\), this means that \(\bar a\) and \(\bar f\) have a common irreducible factor in \(\mathbb F_p[T]\).\footnote{For the algebraic number theorists in the room: If $f$ is irreducible over $\mathbb{Q}$, then $R$ is an order in the number field $L=\mathbb{Q}[T]/(f)$. One can show that $\alpha$ and $f$ meet modulo $p$ precisely when $p\mid N_{L/\mathbb{Q}}(\alpha)$.}
 
-
-Every \(\alpha\in\mathcal B_H\) meets \(f\) modulo some prime (Lemma~\ref{lem:meets}(\ref{part:meets})). On the other hand, for any given large prime \(p\), only a small proportion of the elements of \(\mathcal B_H\) meet \(f\) modulo \(p\) (Lemma~\ref{lem:box}).
+Our sieve argument rests on two pillars. Every \(\alpha\in\mathcal B_H\) meets \(f\) modulo some prime (Lemma~\ref{lem:meets}(\ref{part:meets})). On the other hand, for any given large prime \(p\), only a small proportion of the elements of \(\mathcal B_H\) meet \(f\) modulo \(p\) (Lemma~\ref{lem:box}). 
  
-\enlargethispage{\baselineskip}
 \begin{lem}\label{lem:meets}
 Let \(\alpha\in\mathcal B_H\).
 \begin{letterparts}
@@ -240,7 +248,7 @@ For (\ref{part:meets}), observe that for every nonzero \(\beta\in R\),
 \begin{equation}\label{eq:multiple-height}
  \|\alpha\beta\|\ge K\|\beta\|-\|\gamma\beta\|\ge(K-CH)\|\beta\|\ge H.
 \end{equation}
-By (\ref{part:short}) there are only finitely many classes modulo \(\alpha\), so two distinct integers are congruent modulo \(\alpha\). Let \(m\) be the least positive integer divisible by \(\alpha\). By \eqref{eq:multiple-height}, \(\alpha\) does not divide \(1\), so \(m>1\). Let \(p\) be a prime dividing \(m\). Write \(\alpha=a(\theta)\) with \(a\in\mathbb Z[T]\). If \(\bar a\) and \(\bar f\) were coprime in \(\mathbb F_p[T]\), we could choose \(s,t\in\mathbb Z[T]\) with \(as+ft\equiv1\pmod p\). Thus \(1=as+ft+pw\) for some \(w\in\mathbb Z[T]\). Setting \(T=\theta\) gives
+By (\ref{part:short}), there are only finitely many classes modulo \(\alpha\), so two distinct integers are congruent modulo \(\alpha\). Thus some positive integer is divisible by \(\alpha\). Let \(m\) be the least such integer. By \eqref{eq:multiple-height}, \(\alpha\) does not divide \(1\), so \(m>1\). Let \(p\) be a prime dividing \(m\). Write \(\alpha=a(\theta)\) with \(a\in\mathbb Z[T]\). If \(\bar a\) and \(\bar f\) were coprime in \(\mathbb F_p[T]\), we could choose \(s,t\in\mathbb Z[T]\) with \(as+ft\equiv1\pmod p\). Thus \(1=as+ft+pw\) for some \(w\in\mathbb Z[T]\). Setting \(T=\theta\) gives
 \[
  1=\alpha s(\theta)+p\,w(\theta).
 \]
@@ -248,11 +256,13 @@ Reducing modulo \(\alpha\) and multiplying by \(m/p\), we get \(m/p\equiv m\,w(\
 \end{proof}
  
 \begin{lem}\label{lem:box}
-For each prime \(p\) and each \(g\) as above, the number of elements of \(\mathcal B_H\) mapping to zero in \(k_g\) is \(O_f(H^h/p^{\deg g})\).
+For each prime \(p\) and each monic irreducible factor \(g\)
+of \(\bar f\), the number of elements of \(\mathcal B_H\)
+mapping to zero in \(k_g\) is \(O_f(H^h/p^{\deg g})\).
 \end{lem}
  
 \begin{proof}
-If no element of \(\mathcal B_H\) maps to zero in \(k_g\), the bound is trivial. Otherwise fix such an element \(\alpha\). Distinct elements of \(\mathcal B_H\) are incongruent modulo \(\alpha\). Indeed, their difference has height less than \(H\), while every nonzero multiple of \(\alpha\) has height at least \(H\) by \eqref{eq:multiple-height}.
+If no element of \(\mathcal B_H\) maps to zero in \(k_g\), the bound is trivial. Otherwise, fix such an element \(\alpha\). Distinct elements of \(\mathcal B_H\) are incongruent modulo \(\alpha\). Indeed, their difference has height less than \(H\), while every nonzero multiple of \(\alpha\) has height at least \(H\) by \eqref{eq:multiple-height}.
  
 Since \(\alpha\) maps to zero in \(k_g\), reduction induces a surjective homomorphism \(\rho\colon R/(\alpha)\to k_g\). The elements of \(\mathcal B_H\) we are counting thus give distinct elements of \(\ker\rho\). By Lemma~\ref{lem:meets}(\ref{part:short}), each class modulo \(\alpha\) has a representative of height less than \(2K\), with at most \(4K\) choices for each coefficient. The first isomorphism theorem now gives
 \[
@@ -262,25 +272,39 @@ Since \(\alpha\) maps to zero in \(k_g\), reduction induces a surjective homomor
 \end{proof}
  
 \begin{prop}\label{prop:poly-roots}
-For every nonconstant monic \(f\in\mathbb Z[T]\), the series \(\sum_{p\in\mathcal P(f)}1/p\) diverges.
+Let \(f\in\mathbb Z[T]\) be a nonconstant monic polynomial, and let
+\(\mathcal P(f)\) be the set of primes modulo which \(f\) has a root.
+Then \(\sum_{p\in\mathcal P(f)}1/p\) diverges.
 \end{prop}
 
 \begin{proof}
-Suppose that \(\sum_{p\in\mathcal P(f)}1/p\) converges. Put \(w_p=\sum_g p^{-\deg g}\), where \(g\) runs over the distinct monic irreducible factors of \(\bar f\). There are at most \(h\) such factors for each \(p\). If \(\deg g=1\), then \(p\in\mathcal P(f)\), so the linear factors contribute at most \(h\sum_{p\in\mathcal P(f)}1/p\) to \(\sum_p w_p\). The remaining factors contribute at most \(h\sum_p 1/p^2\). Both sums converge, so \(\sum_p w_p\) converges as well.
+Suppose that \(\sum_{p\in\mathcal P(f)}1/p\) converges.
+Write \(h=\deg f\), and put \(w_p=\sum_g p^{-\deg g}\),
+where \(g\) runs over the distinct monic irreducible factors
+of \(\bar f\). There are at most \(h\) such factors for each \(p\). If \(\deg g=1\), then \(p\in\mathcal P(f)\), so the linear factors contribute at most \(h\sum_{p\in\mathcal P(f)}1/p\) to \(\sum_p w_p\). The remaining factors contribute at most \(h\sum_p 1/p^2\). Both sums converge, so \(\sum_p w_p\) converges as well.
  
-Fix \(z\ge2\) and take \(H=\prod_{p\le z}p\). Each coefficient of an element of \(\mathcal B_H\) runs through \(H\) consecutive integers. By the Chinese remainder theorem, prescribing an \(h\)-tuple of coefficient residues modulo each \(p\le z\) determines exactly one box element. Hence, if \(d_p\) is the proportion of the \(p^h\) polynomials of degree less than \(h\) over \(\mathbb F_p\) coprime to \(\bar f\), then \(\prod_{p\le z}d_p\) is the proportion of box elements \(\alpha\) for which \(\alpha\) and \(f\) do not meet modulo any prime \(p\le z\).
+Fix \(z\ge2\) and take \(H=\prod_{p\le z}p\).
+Each coefficient of an element of \(\mathcal B_H\) runs through
+\(H\) consecutive integers. By the Chinese remainder theorem,
+prescribing an \(h\)-tuple of coefficient residues modulo each
+\(p\le z\) determines exactly one element of \(\mathcal B_H\).
+Let \(d_p\) be the proportion of the \(p^h\) polynomials of
+degree less than \(h\) over \(\mathbb F_p\) that are coprime
+to \(\bar f\). Then \(\prod_{p\le z}d_p\) is the proportion
+of elements \(\alpha\in\mathcal B_H\) for which \(\alpha\)
+and \(f\) do not meet modulo any prime \(p\le z\).
  
 We claim that this proportion stays bounded away from zero as \(z\) grows. First, \(d_p>0\) for every \(p\), since the constant polynomial \(1\) is coprime to \(\bar f\). Also, exactly \(p^{h-\deg g}\) of the \(p^h\) polynomials modulo \(p\) are multiples of a given irreducible factor \(g\mid\bar f\), one for each possible quotient. Summing over \(g\) gives \(1-d_p\le\sum_g p^{-\deg g}=w_p\). Choose \(y\) with \(\sum_{p>y}w_p<1/2\). For \(z\ge y\),
 \[
  \prod_{y<p\le z}d_p\ge 1-\sum_{y<p\le z}(1-d_p)>\tfrac12.
 \]
-Thus at least a proportion \(\tfrac12\prod_{p\le y}d_p>0\) of the box remains.
- 
-By Lemma~\ref{lem:meets}(\ref{part:meets}), for each remaining \(\alpha\) there is a prime \(p>z\) modulo which \(\alpha\) and \(f\) meet. For fixed \(p\), summing Lemma~\ref{lem:box} over \(g\) bounds the number of such \(\alpha\) by \(O_f(H^h w_p)\). Summing over \(p>z\) and dividing by \(H^h\), we find that the proportion remaining is \(\ll_f\sum_{p>z}w_p\). This tends to zero as \(z\to\infty\), contradicting our positive lower bound.
+Thus the proportion of the box surviving the sieve is at least \(\tfrac12\prod_{p\le y}d_p>0\), independently of \(z\).
+
+By Lemma~\ref{lem:meets}(\ref{part:meets}), for each remaining \(\alpha\) there is a prime \(p>z\) modulo which \(\alpha\) and \(f\) meet. For fixed \(p\), summing the bound of Lemma~\ref{lem:box} over \(g\) shows that the number of such \(\alpha\) is \(O_f(H^h w_p)\). Summing over \(p>z\) and dividing by \(H^h\), we find that the proportion remaining is \(\ll_f\sum_{p>z}w_p\). This tends to zero as \(z\to\infty\), contradicting our positive lower bound.
 \end{proof}
  
 \begin{proof}[Proof of Proposition~\ref{prop:diverge}]
-Apply Proposition~\ref{prop:poly-roots} with \(f=\Phi\), and discard the finitely many primes dividing \(q\). By Lemma~\ref{lem:root-order}, each remaining prime in \(\mathcal P(\Phi)\) is congruent to \(1\) modulo \(q\).
+Apply Proposition~\ref{prop:poly-roots} with \(f=\Phi\) and discard the finitely many primes dividing \(q\). By Lemma~\ref{lem:root-order}, each remaining prime in \(\mathcal P(\Phi)\) is congruent to \(1\) modulo \(q\).
 \end{proof}
 
 \begin{thebibliography}{99}
@@ -326,7 +350,6 @@ Apply Proposition~\ref{prop:poly-roots} with \(f=\Phi\), and discard the finitel
 {A.} Selberg, \href{https://doi.org/10.2307/1969454}{An elementary proof of Dirichlet's theorem about primes in an arithmetic progression}, \emph{Ann. of Math.} (2) \textbf{50} (1949), 297--304.
 \bibitem{shapiro}
 {H.\,N.} Shapiro, \href{https://doi.org/10.2307/1969520}{On primes in arithmetic progressions (I)}, \emph{Ann. of Math.} (2) \textbf{52} (1950), 217--230.
-\enlargethispage{\baselineskip}
 \bibitem{sylvester}
 {J.\,J.} Sylvester, \href{https://rcin.org.pl/impan/Content/108934/PDF/WA35_87364_cz294-1892-t21_Art1.pdf}{On arithmetical series}, \emph{Messenger Math.} (2) \textbf{21} (1891--92), 1--19, \href{https://rcin.org.pl/Content/108979/PDF/WA35_87684_cz294-1892-t21_Art17.pdf}{87--120}.
 \end{thebibliography}

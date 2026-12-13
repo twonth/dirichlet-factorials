@@ -22,7 +22,7 @@ sources:
     relationship: "formalizes"
     location: "paper/dirichlet.tex"
     note: "The source is the revised manuscript supplied for this private repository."
-    sha256: "5dcbaeb36338c6a7a3f32c47758778ac461298761a0050a7fef8b44ce9d7da25"
+    sha256: "d7d8ee354846b58f98a568d59cfcc708beb9336e2d7ab7f0a5b42c346b07b404"
 classification:
   arxiv: ["math.NT"]
   msc2020: ["11N13", "11N05", "11A41", "11N32"]
@@ -130,7 +130,7 @@ alignment:
     - {source: "The ordinary prime count as the case q = 1", lean: Pollack.primeCount_mod_one, module: Pollack.Counting, status: proved}
     - {source: "Progression-factorial interlacing", lean: Pollack.logFactorialAP_sub_le, module: Pollack.Comparison, status: proved}
     - {source: "Expansion of the progression factorial", lean: Pollack.unfold_logFactorialAP, module: Pollack.ComparisonMain, status: proved}
-    - {source: "Sifted Möbius identity", lean: Pollack.siftedPsi_eq_sum_log, module: Pollack.ComparisonMain, status: proved}
+    - {source: "Lemma 3, removal of the inverse for smooth multipliers and the sifted Möbius identity", lean: Pollack.siftedPsi_eq_sum_log, module: Pollack.ComparisonMain, status: proved}
     - {source: "Lemma 3, expansion of the finite Möbius product", lean: Pollack.restricted_moebius_product, module: Pollack.ComparisonSieve, status: proved}
     - {source: "Lemma 3, sum of log(x/d) at a real cutoff", lean: Pollack.sum_log_real_quotient, module: Pollack.Comparison, status: proved}
     - {source: "Lemma 3, comparison", lean: Pollack.progression_comparison, module: AuxiliarySolution, status: proved}
@@ -156,3 +156,5 @@ alignment:
     - {source: "Deduction of Proposition 1 from Proposition 7", lean: Pollack.oneClass_of_polynomial, module: Pollack.Algebra, status: proved}
     - {source: "Nonmonic footnote, rescaling and equivalence of roots", lean: Pollack.monic_reduction, module: AuxiliarySolution, status: proved}
     - {source: "Nonmonic footnote, divergence for every nonconstant integer polynomial", lean: Pollack.root_primes_of_nonconstant, module: AuxiliarySolution, status: proved}
+    - {source: "Section 4, the shift prevents box elements from being units", lean: Pollack.box_not_unit, module: Pollack.AlgebraHeight, status: proved}
+    - {source: "Proposition 7, positive lower bound independent of z", lean: Pollack.prime_product_lower, module: Pollack.AlgebraSieve, status: proved}
