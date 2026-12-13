@@ -1,5 +1,5 @@
 \documentclass[11pt,reqno,letterpaper]{amsart}
-\usepackage[hmargin=1.125in,vmargin=1.05in]{geometry}
+\usepackage[hmargin=1.05in,vmargin=1in]{geometry}
 \usepackage{microtype}
 \usepackage{lmodern,amssymb}
 \usepackage[hidelinks]{hyperref}
@@ -40,7 +40,7 @@ A simple statement calls for a simple proof. Several special cases of Dirichlet'
 
 In the mid-nineteenth century, Chebyshev \cite[\S\S II--III]{chebyshev} demonstrated how to extract information on the distribution of primes from an analysis of factorials. We have good estimates for the size of $n!$ (e.g., Stirling's formula), and we understand its prime factorization (Legendre \cite[p.~8]{legendre}). Putting the two together, one can show that \(\pi(x)\) has order of magnitude \(x/\log{x}\). We give a version of the argument in \S\ref{sec:cheb}.
 
-One might hope to learn something about primes in progressions mod \(q\) by studying \emph{progression factorials}, meaning products of initial segments of arithmetic progressions with common difference \(q\). This approach was floated by Sylvester \cite[pp.~19, 87]{sylvester} and pursued by Bang \cite{bang,bang37}, Ricci \cite{ricci33,ricci34}, Erd\H{o}s, and Roux \cite{roux} (see also Moree \cite{moree}). The most comprehensive result obtained this way is due to Erd\H{o}s \cite[\S4 and \S7, Satz~2]{erdos}, who proved the lower bound in the theorem below whenever \(\sum_{p<q,\,p\nmid q}1/p<1\). This includes, for example, $q=210$.
+One might hope to learn something about primes in progressions mod \(q\) by studying \emph{progression factorials}, meaning products of initial segments of arithmetic progressions with common difference \(q\). This approach was floated by Sylvester \cite[pp.~19, 87]{sylvester} and pursued by Bang \cite{bang,bang37}, Ricci \cite{ricci33,ricci34}, Erd\H{o}s, and Roux \cite{roux} (see also Shapiro \cite[\S9.4A]{shapiro-book}). The most comprehensive result obtained this way is due to Erd\H{o}s \cite[\S4 and \S7, Satz~2]{erdos}, who proved the lower bound in the theorem below whenever \(\sum_{p<q,\,p\nmid q}1/p<1\). Moree \cite[\S5]{moree} determined all $q$ satisfying this condition, the largest being $840$.
 
 In this paper, we explain how progression factorials can be used to obtain the same bound for every $q$.
 
@@ -61,21 +61,21 @@ For every \(q\ge1\), the series \(\sum_{p\equiv1\bmod q}1/p\) diverges.
 \end{prop}
 
 There are already ``elementary'' proofs of Dirichlet's theorem based on divergence results akin to Proposition~\ref{prop:diverge}. See, for instance, Selberg \cite[Lemma~1 and \S6]{selberg} and Shapiro \cite[\S\S5--6]{shapiro}, and compare Granville \cite[Theorem~1]{granville}.
-Shapiro's argument is particularly close in spirit to ours. From the divergence of $\sum_{p\equiv1\pmod q}(\log p)/p$, he deduces that every coprime residue class modulo $q$ contains infinitely many primes. Our reduction of Dirichlet's theorem to Proposition~\ref{prop:diverge} seems significantly simpler than these earlier arguments.
+Shapiro's argument is particularly close in spirit to ours. From the divergence of $\sum_{p\equiv1\pmod q}(\log p)/p$, he deduces that every coprime residue class modulo $q$ contains infinitely many primes. However, our reduction of Dirichlet's theorem to Proposition~\ref{prop:diverge} seems significantly simpler than these earlier arguments.
 
 We deduce Proposition~\ref{prop:diverge} from a general result about roots of polynomials modulo primes. Let $f(T)\in\Z[T]$ be a nonconstant monic polynomial, and let $\mathcal{P}(f)$ be the set of primes $p$ for which $f$ has a root mod $p$. Then $\sum_{p\in\mathcal{P}(f)}1/p$ diverges. This follows easily from standard results in algebro-analytic number theory (see Landau \cite[p.~152, eq.~(120)]{landau}, and compare \cite[Ch.~1, Exercise~18]{pollack-book}). What is new here is a proof that dispenses with ideal theory, fulfilling a wish of Erd\H{o}s.\footnote{Writing $\nu(p)$ for the number of roots of an irreducible integer polynomial $f$ modulo $p$, Erd\H{o}s \cite[p.~214]{erdos65} remarks, ``\dots\ [Shapiro, in proving the prime ideal theorem,]
 has to use algebraic number theory, that is, the theory
 of ideals. \dots\ I often tried without success to prove without using ideal theory that $\sum_{\nu(p)>0}1/p=\infty$.'' Our restriction to monic polynomials entails no loss of generality
 here. Indeed, if $f$ has degree $h$ and leading coefficient $c$,
 then $c^{h-1}f(T/c)$ is monic in $\Z[T]$ and, for every $p\nmid c$,
-has a root modulo $p$ exactly when $f$ does.} The argument assumes only the rudiments of ring and field theory. Although experts will recognize ideals lurking just below the surface, we make no use of ideal theory in Erd\H{o}s's sense.
+has a root modulo $p$ exactly when $f$ does.} The argument assumes only the rudiments of ring and field theory. Although experts will recognize ideals of number rings lurking just below the surface, we make no use of ideal theory in Erd\H{o}s's sense.
 % It is worth pointing out that despite the starring role played by the divergence of a series, our proof can be carried out entirely with finite sums and products.
-\subsection*{Use of AI tools} All novel mathematical ideas should be attributed to ChatGPT Astra 6.2: This is intended as a work of exposition rather than research in the pre-2026 sense.
+\subsection*{Use of AI tools} All novel mathematical ideas should be attributed to ChatGPT Astra 6.2. This is intended as a work of exposition rather than research in the pre-2026 sense.
 
-The paper was drafted primarily by Astra and Claude. The final product emerged through a (somewhat lengthy) process of successive refinement, with the models tweaking the output in response to the human author's critiques and requests.
+The paper was drafted primarily by everyone's favorite model citizens, Astra and Claude. The final product emerged through a (somewhat lengthy) process of successive refinement, with the models tweaking the output in response to the human author's critiques and requests.
 
 {P.\,P.} thanks OpenAI and Anthropic for providing complimentary access through the ChatGPT for Academic Researchers program and the Claude Team plan for scientists, respectively.
- 
+
 \section{Standard facts and the order of \texorpdfstring{$\pi(x)$}{π(x)}}\label{sec:cheb}
  
 We write \(\Lambda\) for von Mangoldt's function, so that \(\Lambda(p^k)=\log p\) for \(k\ge1\) and \(\Lambda(n)=0\) otherwise. Put \(\psi(x)=\sum_{n\le x}\Lambda(n)\). We bound \(\psi(x)\) above and below by combining \eqref{eq:factorial}, which expresses \(\log(\lfloor x\rfloor!)\) in terms of \(\psi\), with simple estimates for ratios of factorials.
@@ -206,7 +206,7 @@ The sum is divisible by \(\Phi\), so it vanishes when we plug in \(T=r\). But ea
  
 In view of Lemma~\ref{lem:root-order}, it is enough to show that the primes modulo which \(\Phi\) has a root have a divergent reciprocal sum. The main result of this section, Proposition~\ref{prop:poly-roots} below, establishes this for every monic \(f\in\mathbb Z[T]\) of degree \(h\ge1\). 
 
-Our proof is modeled on an elegant argument of Pinasco \cite[Theorem~2]{pinasco} for the divergence of $\sum_p 1/p$. Assuming $\sum_{p} 1/p < \infty$, Pinasco shows by an elementary sieve argument that a positive proportion of the natural numbers have no prime divisor---absurd! (See also \cite{pollack}.) We will sieve polynomials of degree less than \(h\) in much the same way. Their coefficients range over a box, and at each prime \(p\) we discard the polynomials that share an irreducible factor with \(f\) modulo \(p\).
+Our proof is modeled on an elegant argument of Pinasco \cite[Theorem~2]{pinasco} for the divergence of $\sum_p 1/p$. Assuming $\sum_{p} 1/p < \infty$, Pinasco shows by an elementary sieve argument that a positive proportion of the natural numbers have no prime divisor---absurd! (See also \cite{pollack}.) We will sieve polynomials of degree less than \(h\) in much the same way. Their coefficients range over a box, and at each prime \(p\) we discard the polynomials that share an irreducible factor with \(f\) modulo \(p\).\footnote{For a related argument involving a box of algebraic integers, see Dimitrov \cite{dimitrov}.}
  
 Put \(R=\mathbb Z[T]/(f)=\mathbb Z[\theta]\), where \(\theta\) is the class of \(T\). As \(f\) is monic, each \(\alpha\in R\) has a unique representation in the form \(\sum_{i=0}^{h-1}a_i\theta^i\), where each \(a_i\in\mathbb Z\). We define the \emph{height} of \(\alpha\) by \(\|\alpha\|=\max_i|a_i|\). Expanding the product of \(\alpha\) with \(\beta=\sum_{j=0}^{h-1}b_j\theta^j\) gives
 \[
@@ -223,7 +223,7 @@ in $R$. See the proof of Lemma~\ref{lem:meets}.
  
 If $g$ is a monic irreducible factor of $f$ modulo a prime $p$, reduction maps $R$ onto the field \(k_g:=\mathbb F_p[T]/(g)\) of size \(p^{\deg g}\), sending \(a(\theta)\) to the class of \(\bar a\) modulo \(g\) for \(a\in\mathbb Z[T]\). (Here bars denote reduction mod $p$.) The map is well defined since changing \(a\) by a multiple of \(f\) changes \(\bar a\) by a multiple of \(g\). We say that \(\alpha\in R\) and \(f\) \emph{meet modulo \(p\)} if \(\alpha\) maps to zero in some \(k_g\). When \(\alpha=a(\theta)\), this means that \(\bar a\) and \(\bar f\) have a common irreducible factor in \(\mathbb F_p[T]\).\footnote{For the algebraic number theorists in the room: If $f$ is irreducible over $\mathbb{Q}$, then $R$ is an order in the number field $L=\mathbb{Q}[T]/(f)$. One can show that $\alpha$ and $f$ meet modulo $p$ precisely when $p\mid N_{L/\mathbb{Q}}(\alpha)$.}
 
-Our sieve argument rests on two pillars. Every \(\alpha\in\mathcal B_H\) meets \(f\) modulo some prime (Lemma~\ref{lem:meets}(\ref{part:meets})). On the other hand, for any given large prime \(p\), only a small proportion of the elements of \(\mathcal B_H\) meet \(f\) modulo \(p\) (Lemma~\ref{lem:box}). 
+The next two lemmas supply the estimates needed for our sieve argument. Every \(\alpha\in\mathcal B_H\) meets \(f\) modulo some prime (Lemma~\ref{lem:meets}(\ref{part:meets})). On the other hand, for any given large prime \(p\), only a small proportion of the elements of \(\mathcal B_H\) meet \(f\) modulo \(p\) (Lemma~\ref{lem:box}). 
  
 \begin{lem}\label{lem:meets}
 Let \(\alpha\in\mathcal B_H\).
@@ -264,7 +264,7 @@ mapping to zero in \(k_g\) is \(O_f(H^h/p^{\deg g})\).
 \begin{proof}
 If no element of \(\mathcal B_H\) maps to zero in \(k_g\), the bound is trivial. Otherwise, fix such an element \(\alpha\). Distinct elements of \(\mathcal B_H\) are incongruent modulo \(\alpha\). Indeed, their difference has height less than \(H\), while every nonzero multiple of \(\alpha\) has height at least \(H\) by \eqref{eq:multiple-height}.
  
-Since \(\alpha\) maps to zero in \(k_g\), reduction induces a surjective homomorphism \(\rho\colon R/(\alpha)\to k_g\). The elements of \(\mathcal B_H\) we are counting thus give distinct elements of \(\ker\rho\). By Lemma~\ref{lem:meets}(\ref{part:short}), each class modulo \(\alpha\) has a representative of height less than \(2K\), with at most \(4K\) choices for each coefficient. The first isomorphism theorem now gives
+Since \(\alpha\) maps to zero in \(k_g\), reduction induces a surjective homomorphism \(\rho\colon R/(\alpha)\to k_g\). The elements of \(\mathcal B_H\) we are counting thus give distinct elements of \(\ker\rho\), and so it suffices to bound $\#\ker \rho$. By Lemma~\ref{lem:meets}(\ref{part:short}), each class modulo \(\alpha\) has a representative of height less than \(2K\), with at most \(4K\) choices for each coefficient. The first isomorphism theorem now gives
 \[
  \#\ker\rho=\frac{\#(R/(\alpha))}{\#k_g}\le\frac{(4K)^h}{p^{\deg g}}
  \ll_f\frac{H^h}{p^{\deg g}}.\qedhere
@@ -314,6 +314,8 @@ Apply Proposition~\ref{prop:poly-roots} with \(f=\Phi\) and discard the finitely
 \bysame, \emph{Element\ae re Beviser for specielle Tilf\ae lde af Dirichlets S\ae tning om Differensr\ae kker}, {H.\,Chr.} Bakkes Boghandel, K\o benhavn, 1937.
 \bibitem{chebyshev}
 {P.\,L.} Chebyshev, \href{https://www.numdam.org/item/JMPA_1852_1_17__366_0/}{M\'emoire sur les nombres premiers}, \emph{J. Math. Pures Appl.} (1) \textbf{17} (1852), 366--390.
+\bibitem{dimitrov}
+{V.} Dimitrov, \href{https://mathoverflow.net/a/208611}{Answer to \emph{About the prime divisors of values of polynomials}}, MathOverflow, June 6, 2015, no.~208611.
 \bibitem{dirichlet}
 {P.\,G.} Lejeune Dirichlet, \href{https://sites.math.rutgers.edu/~alexk/2022S572/Dirichlet1837.pdf}{Beweis des Satzes, dass jede unbegrenzte arithmetische Progression, deren erstes Glied und Differenz ganze Zahlen ohne gemeinschaftlichen Factor sind, unendlich viele Primzahlen enth\"alt}, \emph{Abh. K\"onigl. Akad. Wiss. Berlin}, Jahrgang 1837 (1839), 45--71.
 \bibitem{erdos}
@@ -350,6 +352,8 @@ Apply Proposition~\ref{prop:poly-roots} with \(f=\Phi\) and discard the finitely
 {A.} Selberg, \href{https://doi.org/10.2307/1969454}{An elementary proof of Dirichlet's theorem about primes in an arithmetic progression}, \emph{Ann. of Math.} (2) \textbf{50} (1949), 297--304.
 \bibitem{shapiro}
 {H.\,N.} Shapiro, \href{https://doi.org/10.2307/1969520}{On primes in arithmetic progressions (I)}, \emph{Ann. of Math.} (2) \textbf{52} (1950), 217--230.
+\bibitem{shapiro-book}
+\bysame, \emph{Introduction to the Theory of Numbers}, Dover Publications, Mineola, NY, 2008.
 \bibitem{sylvester}
 {J.\,J.} Sylvester, \href{https://rcin.org.pl/impan/Content/108934/PDF/WA35_87364_cz294-1892-t21_Art1.pdf}{On arithmetical series}, \emph{Messenger Math.} (2) \textbf{21} (1891--92), 1--19, \href{https://rcin.org.pl/Content/108979/PDF/WA35_87684_cz294-1892-t21_Art17.pdf}{87--120}.
 \end{thebibliography}
