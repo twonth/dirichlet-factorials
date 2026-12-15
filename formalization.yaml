@@ -22,7 +22,7 @@ sources:
     relationship: "formalizes"
     location: "paper/dirichlet.tex"
     note: "The source is the revised manuscript supplied for this private repository."
-    sha256: "a062c5d9a5c19cedc4b7f7669338035ec509e9b099ba3ab8109864d1d8f2fc10"
+    sha256: "2d419d5cf92c4e9ab6d6252405eb4fe18ef3efeb2d916935a191c3446e71d199"
 classification:
   arxiv: ["math.NT"]
   msc2020: ["11N13", "11N05", "11A41", "11N32"]

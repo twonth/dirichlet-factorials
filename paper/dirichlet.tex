@@ -76,6 +76,8 @@ The paper was drafted primarily by everyone's favorite model citizens, Astra and
 
 {P.\,P.} thanks OpenAI and Anthropic for providing complimentary access through the ChatGPT for Academic Researchers program and the Claude Team plan for scientists, respectively.
 
+A Lean formalization of this proof was produced by OpenAI Codex and is available at \url{https://github.com/twonth/dirichlet-factorials}. The formalized results use only Lean's standard axioms of propositional extensionality (\texttt{propext}), classical choice (\texttt{Classical.choice}), and quotient soundness (\texttt{Quot.sound}).
+
 \section{Standard facts and the order of \texorpdfstring{$\pi(x)$}{π(x)}}\label{sec:cheb}
  
 We write \(\Lambda\) for von Mangoldt's function, so that \(\Lambda(p^k)=\log p\) for \(k\ge1\) and \(\Lambda(n)=0\) otherwise. Put \(\psi(x)=\sum_{n\le x}\Lambda(n)\). We bound \(\psi(x)\) above and below by combining \eqref{eq:factorial}, which expresses \(\log(\lfloor x\rfloor!)\) in terms of \(\psi\), with simple estimates for ratios of factorials.
