@@ -54,16 +54,16 @@ In particular, every coprime residue class modulo \(q\) contains infinitely many
 Here and throughout, \(p\) denotes a prime. We write \(A\ll B\) or \(A=O(B)\) to mean \(|A|\le c|B|\) for some constant \(c>0\), and \(A\gg B\) to mean \(B\ll A\). We indicate allowed dependence by a subscript. For instance, $\gg_q$ means that the constant may depend on $q$.
 
 
-Our form of Dirichlet's theorem immediately implies, by partial summation, the divergence of $\sum_{p\equiv a\pmod{q}}1/p$ for every $a$ coprime to $q$. More surprisingly, the divergence of this series for $a=1$ alone suffices to recover the theorem in full. Using progression factorials, we give a short proof in \S\ref{sec:compare} that Dirichlet's theorem reduces to the following proposition.
+Our form of Dirichlet's theorem immediately implies, by partial summation, the divergence of $\sum_{p\equiv a\bmod{q}}1/p$ for every $a$ coprime to $q$. More surprisingly, the divergence of this series for $a=1$ alone suffices to recover the theorem in full. Using progression factorials, we give a short proof in \S\ref{sec:compare} that Dirichlet's theorem reduces to the following proposition.
 
 \begin{prop}\label{prop:diverge}
 For every \(q\ge1\), the series \(\sum_{p\equiv1\bmod q}1/p\) diverges.
 \end{prop}
 
-There are already ``elementary'' proofs of Dirichlet's theorem based on divergence results akin to Proposition~\ref{prop:diverge}. See, for instance, Selberg \cite[Lemma~1 and \S6]{selberg} and Shapiro \cite[\S\S5--6]{shapiro}, and compare Granville \cite[Theorem~1]{granville}.
-Shapiro's argument is particularly close in spirit to ours. From the divergence of $\sum_{p\equiv1\pmod q}(\log p)/p$, he deduces that every coprime residue class modulo $q$ contains infinitely many primes. However, our reduction of Dirichlet's theorem to Proposition~\ref{prop:diverge} seems significantly simpler than these earlier arguments.
+There are already ``elementary'' proofs of Dirichlet's theorem based on divergence results akin to Proposition~\ref{prop:diverge}. See, for instance, Selberg \cite[Lemma~1 and \S6]{selberg}, Shapiro \cite[\S\S5--6]{shapiro}, and Yamamoto \cite[\S\S9--11]{yamamoto}, and compare Granville \cite[Theorem~1]{granville}.
+Shapiro's argument is particularly close in spirit to ours. From the divergence of $\sum_{p\equiv1\bmod q}(\log p)/p$, he deduces that every coprime residue class modulo $q$ contains infinitely many primes. However, our reduction of Dirichlet's theorem to Proposition~\ref{prop:diverge} seems significantly simpler than these earlier arguments.
 
-We deduce Proposition~\ref{prop:diverge} from a general result about roots of polynomials modulo primes. Let $f(T)\in\Z[T]$ be a nonconstant monic polynomial, and let $\mathcal{P}(f)$ be the set of primes $p$ for which $f$ has a root mod $p$. Then $\sum_{p\in\mathcal{P}(f)}1/p$ diverges. This follows easily from standard results in algebro-analytic number theory (see Landau \cite[p.~152, eq.~(120)]{landau}, and compare \cite[Ch.~1, Exercise~18]{pollack-book}). What is new here is a proof that dispenses with ideal theory, fulfilling a wish of Erd\H{o}s.\footnote{Writing $\nu(p)$ for the number of roots of an irreducible integer polynomial $f$ modulo $p$, Erd\H{o}s \cite[p.~214]{erdos65} remarks, ``\dots\ [Shapiro, in proving the prime ideal theorem,]
+We deduce Proposition~\ref{prop:diverge} from a general result about roots of polynomials modulo primes. Let $f(T)\in\Z[T]$ be a nonconstant monic polynomial, and let $\mathcal{P}(f)$ be the set of primes $p$ for which $f$ has a root mod $p$. Then $\sum_{p\in\mathcal{P}(f)}1/p$ diverges. This follows easily from standard results in algebro-analytic number theory (see Landau \cite[p.~152, eq.~(120)]{landau}, and compare \cite[Ch.~1, Exercise~18]{pollack-book}). What is new here is a proof that dispenses with ideal theory, thereby fulfilling a wish of Erdős.\footnote{Writing $\nu(p)$ for the number of roots of an irreducible integer polynomial $f$ modulo $p$, Erd\H{o}s \cite[p.~214]{erdos65} remarks, ``\dots\ [Shapiro, in proving the prime ideal theorem,]
 has to use algebraic number theory, that is, the theory
 of ideals. \dots\ I often tried without success to prove without using ideal theory that $\sum_{\nu(p)>0}1/p=\infty$.'' Our restriction to monic polynomials entails no loss of generality
 here. Indeed, if $f$ has degree $h$ and leading coefficient $c$,
@@ -356,5 +356,7 @@ Apply Proposition~\ref{prop:poly-roots} with \(f=\Phi\) and discard the finitely
 \bysame, \emph{Introduction to the Theory of Numbers}, Dover Publications, Mineola, NY, 2008.
 \bibitem{sylvester}
 {J.\,J.} Sylvester, \href{https://rcin.org.pl/impan/Content/108934/PDF/WA35_87364_cz294-1892-t21_Art1.pdf}{On arithmetical series}, \emph{Messenger Math.} (2) \textbf{21} (1891--92), 1--19, \href{https://rcin.org.pl/Content/108979/PDF/WA35_87684_cz294-1892-t21_Art17.pdf}{87--120}.
+\bibitem{yamamoto}
+{K.} Yamamoto, \href{https://doi.org/10.2969/jmsj/00750424}{Theory of arithmetic linear transformations and its application to an elementary proof of Dirichlet's theorem}, \emph{J. Math. Soc. Japan} \textbf{7} (1955), Supplement, 424--434.
 \end{thebibliography}
 \end{document}
