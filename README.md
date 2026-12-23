@@ -27,6 +27,8 @@ Here `primeCount a x` counts primes up to the real number $x$. The constants wor
 
 ## Building and checking
 
+**Comparator passed all 17 declarations** in the [sandboxed Linux run](https://github.com/twonth/dirichlet-factorials/actions/runs/49442885971) for [c50fd24](https://github.com/twonth/dirichlet-factorials/commit/c50fd240fc3396e7891a52c45c834843534943fc). Lean's default kernel accepted the five main results and twelve auxiliary results. [Latest workflow runs](https://github.com/twonth/dirichlet-factorials/actions/workflows/lean.yml).
+
 With Elan installed, run these commands at the repository root.
 
 ```sh
